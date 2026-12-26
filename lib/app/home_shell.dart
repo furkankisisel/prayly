@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../features/game/presentation/game_page.dart';
@@ -71,17 +72,24 @@ class _HomeShellState extends State<HomeShell> {
         if (!didPop) tab.go(AppTab.today);
       },
       child: Scaffold(
-        body: IndexedStack(
-          index: tab.current.index,
-          children: [
-            for (final t in AppTab.values)
-              TickerMode(
-                enabled: t == tab.current,
-                child: _opened.contains(t)
-                    ? _page(t, tab.current)
-                    : const SizedBox.shrink(),
-              ),
-          ],
+        // For pages that start with the plain page colour. Without it they keep
+        // the status bar icons of the sky seen last; ScenePage sets its own.
+        body: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: Theme.of(context).brightness == Brightness.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: IndexedStack(
+            index: tab.current.index,
+            children: [
+              for (final t in AppTab.values)
+                TickerMode(
+                  enabled: t == tab.current,
+                  child: _opened.contains(t)
+                      ? _page(t, tab.current)
+                      : const SizedBox.shrink(),
+                ),
+            ],
+          ),
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: tab.current.index,

@@ -122,4 +122,29 @@ void main() {
       await close(tester);
     });
   }
+
+  for (final mode in [AppThemeMode.light, AppThemeMode.dark]) {
+    testWidgets('the status bar is readable off the sky, ${mode.name}', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      final context = tester.element(find.byType(HomeShell));
+      context.read<AppController>().setThemeMode(mode);
+      final (wanted, stale) = mode == AppThemeMode.light
+          ? (SystemUiOverlayStyle.dark, SystemUiOverlayStyle.light)
+          : (SystemUiOverlayStyle.light, SystemUiOverlayStyle.dark);
+      for (final tab in [AppTab.tracker, AppTab.mosques, AppTab.qibla]) {
+        // What a sky of the opposite brightness leaves behind.
+        SystemChrome.setSystemUIOverlayStyle(stale);
+        context.read<HomeTab>().go(tab);
+        await settle(tester);
+        expect(
+          SystemChrome.latestStyle?.statusBarIconBrightness,
+          wanted.statusBarIconBrightness,
+          reason: tab.name,
+        );
+      }
+      await close(tester);
+    });
+  }
 }
