@@ -26,46 +26,43 @@ extension PrayerStatusX on PrayerStatus {
   }
 }
 
-/// Namaz lokasyon bilgisi
+/// Namaz kılınan cami. Koordinatlar yalnızca haritadan seçilen camilerde var.
 class PrayerLocation {
   final String name;
   final String? imagePath;
   final DateTime firstVisited;
+  final double? lat;
+  final double? lon;
 
   const PrayerLocation({
     required this.name,
     this.imagePath,
     required this.firstVisited,
+    this.lat,
+    this.lon,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'imagePath': imagePath,
-      'firstVisited': firstVisited.toIso8601String(),
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'imagePath': imagePath,
+    'firstVisited': firstVisited.toIso8601String(),
+    if (lat != null) 'lat': lat,
+    if (lon != null) 'lon': lon,
+  };
 
-  factory PrayerLocation.fromJson(Map<String, dynamic> json) {
-    // Backward compatibility: check if old coordinate-based format
-    if (json.containsKey('latitude') && json.containsKey('longitude')) {
-      // Convert old format to new format
-      return PrayerLocation(
-        name: json['name'] as String,
-        imagePath: null, // No image in old format
-        firstVisited: DateTime.parse(json['firstVisited'] as String),
-      );
-    }
+  factory PrayerLocation.fromJson(Map<String, dynamic> json) => PrayerLocation(
+    name: json['name'] as String,
+    imagePath: json['imagePath'] as String?,
+    firstVisited: DateTime.parse(json['firstVisited'] as String),
+    lat: ((json['lat'] ?? json['latitude']) as num?)?.toDouble(),
+    lon: ((json['lon'] ?? json['longitude']) as num?)?.toDouble(),
+  );
 
-    // New format
-    return PrayerLocation(
-      name: json['name'] as String,
-      imagePath: json['imagePath'] as String?,
-      firstVisited: DateTime.parse(json['firstVisited'] as String),
-    );
-  }
-
-  String get uniqueId => name;
+  /// Chains of mosques share names ("Merkez Camii"), so mapped ones are told
+  /// apart by a ~100 m grid cell.
+  String get uniqueId => lat == null || lon == null
+      ? name
+      : '$name@${lat!.toStringAsFixed(3)},${lon!.toStringAsFixed(3)}';
 }
 
 /// Namaz takip detayı
@@ -105,35 +102,56 @@ class PrayerRecord {
   }
 }
 
+typedef DayRecords = Map<String, PrayerRecord>;
+
 class PrayerTrackerStorage {
   static const _keyV2 = 'prayer_tracker_day_v2'; // status map
   static const _keyV3 = 'prayer_tracker_day_v3'; // PrayerRecord map
   static const _keyLocations = 'prayer_locations'; // PrayerLocation list
+  static const _keyExcused = 'prayer_excused_days_v1';
+  static const _keyQadaOwed = 'prayer_qada_owed_v1';
+  static const _keyQadaDone = 'prayer_qada_done_v1';
 
-  Future<Map<String, PrayerRecord>> loadRecordsForDate(DateTime date) async {
-    final prefs = await SharedPreferences.getInstance();
-    final key = '$_keyV3-${_dayKey(date)}';
-    final raw = prefs.getString(key);
-    if (raw != null) {
-      try {
-        final decoded = jsonDecode(raw) as Map;
-        return decoded.map(
-          (k, v) => MapEntry(
-            k.toString(),
-            PrayerRecord.fromJson(v as Map<String, dynamic>),
-          ),
-        );
-      } catch (_) {
-        return {};
-      }
-    }
-    return {};
+  static String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+  static DateTime? _parseDay(String raw) {
+    final p = raw.split('-').map(int.tryParse).toList();
+    if (p.length != 3 || p.contains(null)) return null;
+    return DateTime(p[0]!, p[1]!, p[2]!);
   }
 
-  Future<void> saveRecordsForDate(
-    DateTime date,
-    Map<String, PrayerRecord> records,
-  ) async {
+  /// Drops the in-memory copy, since widgets write to the same store.
+  Future<void> refresh() async =>
+      (await SharedPreferences.getInstance()).reload();
+
+  /// The whole log in one pass, keyed by local midnight.
+  Future<Map<DateTime, DayRecords>> loadAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    final out = <DateTime, DayRecords>{};
+    // v2 first so that newer v3 entries win for the same day.
+    final keys = prefs.getKeys().toList()..sort();
+    for (final k in keys) {
+      final v3 = k.startsWith('$_keyV3-');
+      if (!v3 && !k.startsWith('$_keyV2-')) continue;
+      final day = _parseDay(k.substring(_keyV3.length + 1));
+      final raw = prefs.getString(k);
+      if (day == null || raw == null) continue;
+      try {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        out[day] = {
+          for (final e in map.entries)
+            e.key: v3
+                ? PrayerRecord.fromJson(e.value as Map<String, dynamic>)
+                : PrayerRecord(status: PrayerStatusX.from(e.value as String)),
+        };
+      } catch (_) {
+        // One corrupt day must not hide the rest of the history.
+      }
+    }
+    return out;
+  }
+
+  Future<void> saveDay(DateTime date, DayRecords records) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       '$_keyV3-${_dayKey(date)}',
@@ -141,83 +159,59 @@ class PrayerTrackerStorage {
     );
   }
 
-  // Backward compatibility methods
-  Future<Map<String, PrayerStatus>> loadForDate(DateTime date) async {
-    final records = await loadRecordsForDate(date);
-    return records.map((k, v) => MapEntry(k, v.status));
+  Future<Set<DateTime>> loadExcused() async {
+    final prefs = await SharedPreferences.getInstance();
+    return {
+      for (final s in prefs.getStringList(_keyExcused) ?? const <String>[])
+        ?_parseDay(s),
+    };
   }
 
-  Future<void> saveForDate(
-    DateTime date,
-    Map<String, PrayerStatus> values,
-  ) async {
-    final records = values.map((k, v) => MapEntry(k, PrayerRecord(status: v)));
-    await saveRecordsForDate(date, records);
+  Future<void> saveExcused(Set<DateTime> days) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_keyExcused, days.map(_dayKey).toList());
   }
 
-  // Location management
+  Future<Map<String, int>> _loadCounts(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(key);
+    if (raw == null) return {};
+    return (jsonDecode(raw) as Map<String, dynamic>).cast<String, int>();
+  }
+
+  Future<(Map<String, int> owed, Map<String, int> done)> loadQada() async =>
+      (await _loadCounts(_keyQadaOwed), await _loadCounts(_keyQadaDone));
+
+  Future<void> saveQada(Map<String, int> owed, Map<String, int> done) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyQadaOwed, jsonEncode(owed));
+    await prefs.setString(_keyQadaDone, jsonEncode(done));
+  }
+
   Future<List<PrayerLocation>> loadSavedLocations() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_keyLocations);
-    if (raw != null) {
-      try {
-        final List<dynamic> decoded = jsonDecode(raw);
-        return decoded
-            .map((e) => PrayerLocation.fromJson(e as Map<String, dynamic>))
-            .toList();
-      } catch (_) {
-        return [];
-      }
+    if (raw == null) return [];
+    try {
+      return [
+        for (final e in jsonDecode(raw) as List)
+          PrayerLocation.fromJson(e as Map<String, dynamic>),
+      ];
+    } catch (_) {
+      return [];
     }
-    return [];
   }
 
+  /// Returns true when the mosque was not known before.
   Future<bool> saveLocation(PrayerLocation location) async {
     final locations = await loadSavedLocations();
-
-    // Check if location already exists
-    final existingIndex = locations.indexWhere(
-      (l) => l.uniqueId == location.uniqueId,
-    );
-    if (existingIndex == -1) {
-      locations.add(location);
-
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _keyLocations,
-        jsonEncode(locations.map((l) => l.toJson()).toList()),
-      );
-      return true;
-    }
-    return false;
-  }
-
-  Future<int> getUniqueLocationCount() async {
-    final locations = await loadSavedLocations();
-    return locations.length;
-  }
-
-  String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
-
-  Future<Set<DateTime>> listRecordedDates() async {
+    if (locations.any((l) => l.uniqueId == location.uniqueId)) return false;
+    locations.add(location);
     final prefs = await SharedPreferences.getInstance();
-    final keys = prefs.getKeys();
-    final set = <DateTime>{};
-    for (final k in keys) {
-      if (k.startsWith(_keyV3) || k.startsWith(_keyV2)) {
-        final prefix = k.startsWith(_keyV3) ? _keyV3 : _keyV2;
-        final part = k.substring(prefix.length + 1); // remove prefix + '-'
-        final segs = part.split('-');
-        if (segs.length == 3) {
-          final y = int.tryParse(segs[0]);
-          final m = int.tryParse(segs[1]);
-          final d = int.tryParse(segs[2]);
-          if (y != null && m != null && d != null) {
-            set.add(DateTime(y, m, d));
-          }
-        }
-      }
-    }
-    return set;
+    await prefs.setString(
+      _keyLocations,
+      jsonEncode(locations.map((l) => l.toJson()).toList()),
+    );
+    return true;
   }
 }

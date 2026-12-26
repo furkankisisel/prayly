@@ -9,77 +9,16 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get navigationPrayerTimes => 'Vakit';
-
-  @override
-  String get searchHintCityCountry => 'Şehir, Ülke';
-
-  @override
   String get navigationTracker => 'Takip';
 
   @override
   String get navigationQibla => 'Kıble';
 
   @override
-  String get navigationLevel => 'Seviyem';
-
-  @override
-  String get navigationProfile => 'Profil';
-
-  @override
-  String get screenTitlePrayerTimes => 'Namaz Vakitleri';
-
-  @override
-  String get screenTitlePrayerTracker => 'Namaz Takip';
-
-  @override
-  String get screenTitleQiblaCompass => 'Kıble Pusulası';
-
-  @override
-  String get screenTitleLevel => 'Seviyem';
-
-  @override
-  String get screenTitleProfile => 'Profil';
-
-  @override
-  String get screenTitleNotificationSettings => 'Bildirim Ayarları';
-
-  @override
-  String get screenTitleSplash => 'Prayly';
-
-  @override
-  String get prayerTimesRemainingTime => 'VAKTE KALAN SÜRE';
-
-  @override
-  String get prayerTimesLocation => 'Konum';
-
-  @override
-  String get prayerTimesAutomatic => 'OTOMATİK';
-
-  @override
-  String get prayerTimesHide => 'GİZLE';
-
-  @override
-  String get prayerTimesCity => 'ŞEHİR';
-
-  @override
   String get prayerTimesLoading => 'Yükleniyor';
 
   @override
   String get prayerTimesNoResults => 'Sonuç bulunamadı';
-
-  @override
-  String prayerTimesError(String error) {
-    return 'Hata: $error';
-  }
-
-  @override
-  String prayerTimesLocationText(String city, String country) {
-    return 'Konum: $city, $country';
-  }
-
-  @override
-  String get prayerTimesLocationGPS => 'Konum: Cihaz GPS';
 
   @override
   String get prayerFajr => 'İmsak';
@@ -103,179 +42,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerIsha => 'Yatsı';
 
   @override
-  String get trackerSelectDate => 'Tarih Seç';
-
-  @override
-  String get trackerCancel => 'İptal';
-
-  @override
-  String get trackerSelect => 'Seç';
-
-  @override
   String get trackerToday => 'Bugün';
-
-  @override
-  String get trackerYesterday => 'Dün';
-
-  @override
-  String get trackerHint =>
-      'Namaz üzerine tıklayarak detaylı takip yapabilirsiniz';
-
-  @override
-  String trackerCompleted(int completed, int total) {
-    return '$completed / $total tamamlandı';
-  }
-
-  @override
-  String get trackerDialogHint =>
-      'Namaz üzerine tıklayarak detaylı takip yapabilirsiniz';
-
-  @override
-  String trackerPrayerName(String prayerName) {
-    return '$prayerName Namazı';
-  }
-
-  @override
-  String get trackerSelectStatus => 'Durum Seçin:';
-
-  @override
-  String get trackerWhere => 'Nerede kıldınız?';
-
-  @override
-  String get trackerLocationAtHome => 'Camide değil';
-
-  @override
-  String get trackerLocationAtMosque => 'Camide';
-
-  @override
-  String get locationAtHome => 'Camide değil';
-
-  @override
-  String get locationAtMosque => 'Camide';
-
-  @override
-  String get statusNotPrayed => 'Kılmadı';
 
   @override
   String get statusMakeup => 'Kaza';
 
   @override
-  String get statusPrayed => 'Kıldı';
+  String get statusPrayed => 'Kıldım';
 
   @override
-  String get statusCongregation => 'Cemaat';
-
-  @override
-  String get qiblaPermissionRequired =>
-      'Kıble yönünü hesaplamak için konum izni gerekli';
-
-  @override
-  String get qiblaServiceDisabled =>
-      'Konum servisi kapalı. Lütfen GPS/konum hizmetini açın';
-
-  @override
-  String qiblaLocationError(String error) {
-    return 'Lokasyon alınamadı: $error';
-  }
-
-  @override
-  String get qiblaPermissionDenied =>
-      'Konum izni reddedildi. Lütfen ayarlardan izin verin';
-
-  @override
-  String get qiblaPermissionPermanentlyDenied =>
-      'Konum izni kalıcı olarak reddedildi. Lütfen ayarlardan izin verin';
-
-  @override
-  String qiblaPermissionError(String error) {
-    return 'İzin alınırken hata: $error';
-  }
-
-  @override
-  String get qiblaGrantPermission => 'İzin Ver';
-
-  @override
-  String get qiblaOpenSettings => 'Ayarları Aç';
+  String get statusCongregation => 'Cemaatle';
 
   @override
   String get qiblaRefresh => 'Yenile';
-
-  @override
-  String get qiblaDeviceDirection => 'Cihaz Yönü';
-
-  @override
-  String get qiblaNorth => 'Kuzey';
-
-  @override
-  String get qiblaSouth => 'Güney';
-
-  @override
-  String get qiblaEast => 'Doğu';
-
-  @override
-  String get qiblaWest => 'Batı';
-
-  @override
-  String get qiblaPermissionPrompt => 'Lütfen konum izni verin';
-
-  @override
-  String get qiblaDirectionReading => 'Yön Okuması';
-
-  @override
-  String get qiblaWaitingLocation => 'Lokasyon bekleniyor...';
-
-  @override
-  String get qiblaCompassSensorUnavailable => 'Pusula sensörü kullanılamıyor';
-
-  @override
-  String get qiblaPullToRefresh => 'Yenilemek için çekin';
-
-  @override
-  String get qiblaDirectionWaiting => 'Bekleniyor...';
-
-  @override
-  String get qiblaAligned => 'Hizalı';
-
-  @override
-  String get qiblaTurnRight => 'Sağa dön';
-
-  @override
-  String get qiblaTurnLeft => 'Sola dön';
-
-  @override
-  String get weekdayMonday => 'Pazartesi';
-
-  @override
-  String get weekdayTuesday => 'Salı';
-
-  @override
-  String get weekdayWednesday => 'Çarşamba';
-
-  @override
-  String get weekdayThursday => 'Perşembe';
-
-  @override
-  String get weekdayFriday => 'Cuma';
-
-  @override
-  String get weekdaySaturday => 'Cumartesi';
-
-  @override
-  String get weekdaySunday => 'Pazar';
-
-  @override
-  String profileXpToNextLevel(int level, int xp) {
-    return 'Seviye $level — $xp XP sonraki seviyeye';
-  }
-
-  @override
-  String get profileUser => 'Kullanıcı';
-
-  @override
-  String get profileChangeAvatar => 'Profil resmini değiştirmek için dokunun';
-
-  @override
-  String get profileThemeSettings => 'Tema Ayarları';
 
   @override
   String get profileThemeLight => 'Açık';
@@ -293,464 +72,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileNotifications => 'Bildirimler';
 
   @override
-  String get profileNotificationSettings => 'Bildirim Ayarları';
-
-  @override
-  String get profileClose => 'KAPAT';
-
-  @override
-  String get profileSelectFromGallery => 'Galeriden Seç';
-
-  @override
-  String profileImageError(String error) {
-    return 'Resim seçilirken hata oluştu: $error';
-  }
-
-  @override
-  String get profileSave => 'Kaydet';
-
-  @override
-  String get gamificationProfile => 'Profil';
-
-  @override
-  String get gamificationCards => 'Kartlar';
-
-  @override
-  String get gamificationStatistics => 'İstatistik';
-
-  @override
-  String get statisticsTitle => 'İSTATİSTİKLER';
-
-  @override
-  String get statisticsTabWeekly => 'HAFTALIK';
-
-  @override
-  String get statisticsTabMonthly => 'AYLIK';
-
-  @override
-  String get statisticsTabYearly => 'YILLIK';
-
-  @override
-  String get statisticsSquares => 'Kareler';
-
-  @override
-  String get statisticsSummary => 'Özet';
-
-  @override
-  String get statisticsOverall => 'Genel Dağılım';
-
-  @override
-  String get statisticsMiniLabelDone => 'Kıldı';
-
-  @override
-  String get statisticsMiniLabelCongregation => 'Cemaat';
-
-  @override
-  String get statisticsMiniLabelMakeup => 'Kaza';
-
-  @override
-  String get statisticsMiniLabelNotPrayed => 'Kılınmadı';
-
-  @override
-  String get statisticsLast7Days => 'Son 7 Gün';
-
-  @override
-  String get statisticsLast30Days => 'Son 30 Gün';
-
-  @override
-  String get statisticsLast365Days => 'Son 365 Gün';
-
-  @override
-  String get gamificationErrorLoading => 'Profil yüklenirken bir sorun oluştu';
-
-  @override
-  String get gamificationPleaseRestart => 'Lütfen uygulamayı yeniden başlatın.';
-
-  @override
-  String get activeStreaks => 'Aktif Seriler';
-
-  @override
-  String get daysUnit => 'gün';
-
-  @override
-  String cardsCollection(Object count) {
-    return 'Kart Koleksiyonu ($count)';
-  }
-
-  @override
-  String get cardsDistribution => 'Kart Dağılımı';
-
-  @override
-  String get categoryDaily => 'Günlük Namazlar';
-
-  @override
-  String get categoryFriday => 'Cuma Namazları';
-
-  @override
-  String get categoryKandil => 'Kandil Geceleri';
-
-  @override
-  String get categoryEid => 'Bayramlar';
-
-  @override
-  String get categoryMosque => 'Cami Keşfi';
-
-  @override
-  String get categoryMilestone => 'Milestone\'lar';
-
-  @override
-  String get cardHomePrayerStreak => 'Evde Namaz Serisi';
-
-  @override
-  String get cardHomePrayerTotal => 'Evde Namaz Toplamı';
-
-  @override
-  String get cardQadaPrayerTotal => 'Kaza Toplamı';
-
-  @override
-  String get cardCongregationStreak => 'Cemaat Serisi';
-
-  @override
-  String get cardCongregationTotal => 'Cemaat Toplamı';
-
-  @override
-  String get cardMosqueCongregationStreak => 'Camide Cemaat Serisi';
-
-  @override
-  String get cardMosqueCongregationTotal => 'Camide Cemaat Toplamı';
-
-  @override
-  String get cardFridayStreak => 'Cuma Serisi';
-
-  @override
-  String get cardFridayTotal => 'Cuma Toplamı';
-
-  @override
-  String get cardKandilStreak => 'Kandil Serisi';
-
-  @override
-  String get cardKandilTotal => 'Kandil Toplamı';
-
-  @override
-  String get cardEidStreak => 'Bayram Serisi';
-
-  @override
-  String get cardEidTotal => 'Bayram Toplamı';
-
-  @override
-  String get cardMosqueDiscovery => 'Cami Kaşifi';
-
-  @override
-  String get cardMosqueRegular => 'Cami Müdavimi';
-
-  @override
-  String get cardFirstPrayer => 'İlk Adım';
-
-  @override
-  String get cardHundredPrayers => 'Yüz Namaz';
-
-  @override
-  String get cardFiveHundredPrayers => 'Beş Yüz Namaz';
-
-  @override
-  String get cardThousandPrayers => 'Bin Namaz';
-
-  @override
-  String get cardDescHomePrayerStreak => 'Aralıksız evde namaz';
-
-  @override
-  String get cardDescHomePrayerTotal => 'Toplam evde kılınan namaz';
-
-  @override
-  String get cardDescQadaPrayerTotal => 'Toplam kaza namazı';
-
-  @override
-  String get cardDescCongregationStreak => 'Aralıksız cemaat namazı';
-
-  @override
-  String get cardDescCongregationTotal => 'Toplam cemaat namazı';
-
-  @override
-  String get cardDescMosqueCongregationStreak => 'Aralıksız camide cemaat';
-
-  @override
-  String get cardDescMosqueCongregationTotal => 'Toplam camide cemaat namazı';
-
-  @override
-  String get cardDescFridayStreak => 'Aralıksız Cuma namazı';
-
-  @override
-  String get cardDescFridayTotal => 'Toplam Cuma namazı';
-
-  @override
-  String get cardDescKandilStreak => 'Aralıksız kandil namazları';
-
-  @override
-  String get cardDescKandilTotal => 'Toplam kandil namazı';
-
-  @override
-  String get cardDescEidStreak => 'Aralıksız bayram namazları';
-
-  @override
-  String get cardDescEidTotal => 'Toplam bayram namazı';
-
-  @override
-  String get cardDescMosqueDiscovery => 'Farklı camiler keşfedildi';
-
-  @override
-  String get cardDescMosqueRegular => 'Aynı camide aralıksız namaz';
-
-  @override
-  String get cardDescFirstPrayer => 'İlk namaz milestone\'ı';
-
-  @override
-  String get cardDescHundredPrayers => '100 namaz milestone\'ı (toplam)';
-
-  @override
-  String get cardDescFiveHundredPrayers => '500 namaz milestone\'ı (toplam)';
-
-  @override
-  String get cardDescThousandPrayers => '1000 namaz milestone\'ı';
-
-  @override
-  String get cardCountUnit => 'kart';
-
-  @override
-  String get statsFailedToLoad => 'İstatistikler yüklenemedi';
-
-  @override
-  String get generalStatistics => 'Genel İstatistikler';
-
-  @override
-  String get statTotalPrayers => 'Toplam Namaz';
-
-  @override
-  String get statCongregationPrayers => 'Cemaat Namazı';
-
-  @override
-  String get statBestStreak => 'En Uzun Seri';
-
-  @override
-  String get statWeeklyXp => 'Bu Hafta XP';
-
-  @override
-  String get detailProgress => 'İlerleme';
-
-  @override
-  String get detailXpContribution => 'XP Katkısı';
-
-  @override
-  String get detailRarityScore => 'Rarity Puanı';
-
-  @override
-  String get detailNextThreshold => 'Sonraki Eşik';
-
-  @override
-  String get gamificationErrorRestart => 'Lütfen uygulamayı yeniden başlatın';
-
-  @override
-  String get gamificationLoading => 'SEVİYEM';
-
-  @override
-  String get gamificationClose => 'Kapat';
-
-  @override
-  String get milestoneFirstStep => 'İlk Adım';
-
-  @override
-  String get milestoneRegular => 'Düzenli';
-
-  @override
-  String get milestoneDetermined => 'Azimli';
-
-  @override
-  String get milestoneDevoted => 'Müdavim';
-
-  @override
-  String get milestoneFirstCongregation => 'İlk Cemaat';
-
-  @override
-  String get milestoneCongregationLover => 'Cemaat Sevdalısı';
-
-  @override
-  String get milestoneCongregationMaster => 'Cemaat Ustası';
-
-  @override
-  String get milestoneFirstMosque => 'İlk Ziyaret';
-
-  @override
-  String get milestoneMosqueExplorer => 'Cami Kaşifi';
-
-  @override
-  String get milestoneRamadanWarrior => 'Ramazan Savaşçısı';
-
-  @override
-  String get milestoneNightOwl => 'Gece Kuşu';
-
-  @override
-  String get milestoneEarlyRiser => 'Erken Kalkan';
-
-  @override
-  String get milestoneDescFirstPrayer => 'İlk namazınızı kaydettiniz';
-
-  @override
-  String get milestoneDesc10Prayers => '10 namaz kaydettiniz';
-
-  @override
-  String get milestoneDesc50Prayers => '50 namaz kaydettiniz';
-
-  @override
-  String get milestoneDesc100Prayers => '100 namaz kaydettiniz';
-
-  @override
-  String get milestoneDescFirstCongregation =>
-      'İlk cemaat namazınızı kaydettiniz';
-
-  @override
-  String get milestoneDesc25Congregation => '25 cemaat namazı kaydettiniz';
-
-  @override
-  String get milestoneDesc100Congregation => '100 cemaat namazı kaydettiniz';
-
-  @override
-  String get milestoneDescFirstMosque => 'İlk cami ziyaretinizi kaydettiniz';
-
-  @override
-  String get questComplete5Prayers => '5 Vakit Tamamla';
-
-  @override
-  String get quest3Congregation => '3 Cemaat';
-
-  @override
-  String get questFridayPrayer => 'Cuma Namazı';
-
-  @override
-  String get quest20Congregation => 'Cemaat Haftası';
-
-  @override
-  String get quest7DaysStreak => '7 Gün Seri';
-
-  @override
-  String get questDescComplete5 => 'Bugün 5 vakit namazı kaydet';
-
-  @override
-  String get questDesc3Congregation => 'Bugün 3 cemaat namazı kaydet';
-
-  @override
-  String get questDescFriday => 'Bu hafta Cuma namazını kaydet';
-
-  @override
-  String get questDesc20Congregation => 'Bu hafta 20 cemaat namazı kaydet';
-
-  @override
-  String get questDesc7Days => 'Bu hafta 7 gün aralıksız namaz kaydet';
-
-  @override
-  String get notificationSelectSound => 'Seç';
-
-  @override
-  String get notificationDefaultSound =>
-      'Seçilen ses tüm bildirimler için varsayılan olarak kullanılır. Her namaz için ayrı ses belirleyebilirsiniz.';
-
-  @override
-  String get notificationSoundPicker => 'Bildirim Sesi Seçin';
-
-  @override
-  String get notificationSoundNote =>
-      'Seçtiğiniz ses tüm bildirimler için varsayılan olarak kullanılacak';
-
-  @override
   String get notificationSoundLabel => 'Bildirim Sesi';
-
-  @override
-  String get notificationPerPrayerTitle => 'Namaza Özel Ayarlar';
-
-  @override
-  String get notificationPerPrayerSubtitle =>
-      'Her namaz için ayrı bildirim ayarları yapabilirsiniz';
-
-  @override
-  String get notificationPerPrayerDetail => 'Bu namaz için özel ayarlar';
-
-  @override
-  String get notificationPreMinutesLabel => 'Vakit öncesi:';
-
-  @override
-  String get notificationPreTimeGlobal => 'Vakit öncesi (Global)';
-
-  @override
-  String get notificationSoundGlobalPrefix => 'Genel';
-
-  @override
-  String get notificationUseGlobalSoundTooltip => 'Global ayarı kullan';
-
-  @override
-  String get notificationMuteAllSubtitle =>
-      'Tüm bildirimleri geçici olarak durdur';
-
-  @override
-  String get notificationInPrayerMode => 'Namazdayım Modu';
-
-  @override
-  String get notificationInPrayerModeSubtitle =>
-      'Namaz sırasında bildirimleri ertele';
-
-  @override
-  String get notificationWomenModeInfo =>
-      'Kadın Özel Modu aktifken tüm bildirimler durdurulur.';
-
-  @override
-  String notificationInPrayerDelay(Object minutes) {
-    return 'Namazdayım Modu aktifken yakın bildirimler $minutes dakika ertelenir.';
-  }
 
   @override
   String get notificationPreTime => 'Vakit Öncesi Bildirim';
 
   @override
-  String get notificationSpecialModes => 'Özel Modlar';
-
-  @override
-  String get prayerLabelSuffix => 'Namazı';
-
-  @override
-  String get notificationGeneralSettings => 'Genel Bildirim Ayarları';
-
-  @override
   String get notificationOnTime => 'Vaktinde bildirim';
 
   @override
-  String get notificationOnTimeSubtitle => 'Namaz vaktinde bildirim gönder';
-
-  @override
-  String get notificationPreTimeSubtitle => 'Namaz öncesinde bildirim gönder';
-
-  @override
-  String get notificationReturnToGlobal => 'Global ayarlara dön';
-
-  @override
-  String get notificationGlobal => 'Global';
-
-  @override
-  String get notificationWomenModeTitle => 'Kadın Özel Modu';
-
-  @override
-  String get notificationCustomizedSettings => 'Özelleştirilmiş ayarlar';
-
-  @override
-  String get notificationUsingGlobalSettings => 'Global ayarları kullanıyor';
-
-  @override
-  String get notificationBadgeCustom => 'ÖZEL';
-
-  @override
-  String get notificationCustomizeButton => 'Özelleştir';
-
-  @override
   String get notificationToggleOff => 'Kapalı';
-
-  @override
-  String get notificationToggleOn => 'Açık';
 
   @override
   String minutesShort(int minutes) {
@@ -758,34 +89,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get soundSystem => 'Sistem';
-
-  @override
-  String get soundSoft1 => 'Yumuşak 1';
-
-  @override
-  String get soundSoft2 => 'Yumuşak 2';
-
-  @override
-  String get soundCheerful => 'Neşeli';
-
-  @override
-  String get soundQanun => 'Kanun';
-
-  @override
-  String get soundSingle => 'Tekli';
-
-  @override
-  String get soundAiry => 'Hafif';
-
-  @override
-  String get soundTwoNote => 'İki Nota';
-
-  @override
-  String get soundDesc_system => 'Cihazın varsayılan bildirim sesi';
-
-  @override
-  String get soundNameSystem => 'Sistem Varsayılanı';
+  String get soundNameSystem => 'Telefonun sesi';
 
   @override
   String get soundNameSoftBell => 'Yumuşak Zil';
@@ -794,16 +98,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get soundNameSoftBellAlt => 'Yumuşak Zil (Alternatif)';
 
   @override
-  String get soundNameShortAdhan => 'Kısa Ezan';
+  String get soundNameShortAdhan => 'Sıcak 8-bit';
 
   @override
-  String get soundNameNatureBell => 'Doğa Zili';
+  String get soundNameNatureBell => 'Neşeli';
 
   @override
-  String get soundNameGentleChime => 'Nazik Çan';
+  String get soundNameGentleChime => 'Hafif';
 
   @override
-  String get soundNameQanun => 'Qanun / Str';
+  String get soundNameQanun => 'Kanun';
 
   @override
   String get soundNameSingle8 => 'Tek Nota 8-bit';
@@ -818,7 +122,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get soundNameSoftMix => 'Yumuşak Karışık';
 
   @override
-  String get soundNameWarm8bitAlt => 'Sıcak 8-bit (Alternatif)';
+  String get soundNameWarm8bitAlt => 'Sıcak 8-bit 2';
 
   @override
   String get soundNameClearSound => 'Net Uzun Ses';
@@ -831,51 +135,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get soundNameSystemRingtone => 'Sistem Zil Sesi';
-
-  @override
-  String get soundDesc_softBell => 'Yumuşak ve sakin bir zil sesi';
-
-  @override
-  String get soundDesc_softBellAlt => 'Yumuşak zil (alternatif versiyon)';
-
-  @override
-  String get soundDesc_shortAdhan => 'Kısa ezan melodisi';
-
-  @override
-  String get soundDesc_natureBell => 'Doğal ses efektli zil';
-
-  @override
-  String get soundDesc_gentleChime => 'Nazik ve melodik çan sesi';
-
-  @override
-  String get soundDesc_qanun => 'Qanun tarzı melodik parça';
-
-  @override
-  String get soundDesc_single8 => 'Tek nota, 8-bit tarzı kısa ses';
-
-  @override
-  String get soundDesc_twoNoteA => 'İki notalı A varyasyonu';
-
-  @override
-  String get soundDesc_twoNoteB => 'İki notalı B varyasyonu';
-
-  @override
-  String get soundDesc_softMix => 'Karışık yumuşak ses efekti';
-
-  @override
-  String get soundDesc_warm8bitAlt => 'Sıcak 8-bit alternatifi';
-
-  @override
-  String get soundDesc_clearSound => 'Net ve temiz bir bildirim sesi';
-
-  @override
-  String get soundDesc_systemAlarm => 'Cihazın alarm sesi';
-
-  @override
-  String get soundDesc_systemNotification => 'Cihazın bildirim tonu';
-
-  @override
-  String get soundDesc_systemRingtone => 'Cihazın zil sesi (ringtone)';
 
   @override
   String notificationTitleOnTime(String prayerName) {
@@ -898,172 +157,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get mosquePickerTitle => 'CAMİ SEÇİN';
-
-  @override
-  String get mosquePickerSelectFromGallery => 'Galeriden Seç';
-
-  @override
-  String get mosquePickerSaveMosque => 'Camiyi Kaydet';
-
-  @override
-  String get mosquePickerNote => '• Kaydettiğiniz camiler listede görünecek';
-
-  @override
-  String mosquePickerImageError(String error) {
-    return 'Resim seçilemedi: $error';
-  }
-
-  @override
-  String get mosquePickerAddNewLabel => 'Yeni camii';
-
-  @override
-  String get mosquePickerNoSaved => 'Henüz kayıtlı cami yok';
-
-  @override
-  String get mosquePickerAddNewTitle => 'Yeni Cami Ekle';
-
-  @override
-  String get mosquePickerOptional => '(İsteğe bağlı)';
-
-  @override
-  String mosquePickerFirstVisit(Object day, Object month, Object year) {
-    return 'İlk ziyaret: $day/$month/$year';
-  }
-
-  @override
-  String get mosquePickerInfoLabel => 'Bilgi';
-
-  @override
-  String get mosquePickerNameExists => 'Bu isimde bir cami zaten kayıtlı';
-
-  @override
-  String get mosquePickerNameUnique => '• Aynı isimde cami ekleyemezsiniz';
-
-  @override
-  String get mosquePickerEnterName => 'Lütfen cami adını girin';
-
-  @override
-  String get mosquePickerNameLabel => 'Cami Adı';
-
-  @override
-  String get mosquePickerHintExample => 'Örn: Merkez Cami';
-
-  @override
-  String statisticsError(String error) {
-    return 'Hata: $error';
-  }
-
-  @override
-  String get statisticsToday => 'Bugün';
-
-  @override
-  String get statisticsWeek => 'Bu Hafta';
-
-  @override
-  String get statisticsMonth => 'Bu Ay';
-
-  @override
-  String get statisticsAll => 'Tümü';
-
-  @override
-  String get statisticsTotal => 'Toplam';
-
-  @override
-  String get statisticsCongregation => 'Cemaat';
-
-  @override
-  String get statisticsMakeup => 'Kaza';
-
-  @override
-  String get statisticsMissed => 'Kaçırılan';
-
-  @override
   String get dialogCancel => 'İptal';
 
   @override
   String get dialogSave => 'Kaydet';
-
-  @override
-  String get dialogClose => 'Kapat';
-
-  @override
-  String get dialogSelect => 'Seç';
-
-  @override
-  String get dialogOk => 'Tamam';
-
-  @override
-  String get dialogYes => 'Evet';
-
-  @override
-  String get dialogNo => 'Hayır';
-
-  @override
-  String get dialogBack => 'Geri';
-
-  @override
-  String get loading => 'Yükleniyor...';
-
-  @override
-  String get error => 'Hata';
-
-  @override
-  String get success => 'Başarılı';
-
-  @override
-  String get failed => 'Başarısız';
-
-  @override
-  String get warning => 'Uyarı';
-
-  @override
-  String get confirm => 'Onayla';
-
-  @override
-  String get completed => 'Tamamlandı';
-
-  @override
-  String get level => 'Seviye';
-
-  @override
-  String get xp => 'XP';
-
-  @override
-  String get points => 'Puan';
-
-  @override
-  String get streak => 'Seri';
-
-  @override
-  String get statAbbrTotal => 'TOP';
-
-  @override
-  String get statAbbrCongregation => 'CEM';
-
-  @override
-  String get statAbbrActive => 'AKT';
-
-  @override
-  String get statAbbrBest => 'ENI';
-
-  @override
-  String get statAbbrMosques => 'CAM';
-
-  @override
-  String get statAbbrCards => 'KRT';
-
-  @override
-  String get statAbbrWeekly => 'HFT';
-
-  @override
-  String get defaultUser => 'Kullanıcı';
-
-  @override
-  String get progressLabel => 'İLERLEME';
-
-  @override
-  String get levelAbbr => 'SEVİYE';
 
   @override
   String get rarityBronze => 'Bronz';
@@ -1075,175 +172,1008 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rarityGold => 'Altın';
 
   @override
-  String get rarityPlatinum => 'Platin';
-
-  @override
   String get rarityDiamond => 'Elmas';
 
   @override
-  String get rarityLegendary => 'Efsanevi';
+  String get backupTitle => 'Yedek';
 
   @override
-  String get rarityMythic => 'Mitik';
+  String get backupSave => 'Yedekle';
 
   @override
-  String get holidayEidAlFitr => 'Ramazan Bayramı';
+  String get backupSaveHint =>
+      'Namaz kayıtların ve ayarların tek bir dosyaya yazılır';
 
   @override
-  String get holidayEidAlAdha => 'Kurban Bayramı';
+  String get backupLoad => 'Yedeği yükle';
 
   @override
-  String get holidayMawlid => 'Mevlid Kandili';
+  String get backupLoadBody =>
+      'Yedekteki kayıtlar ve ayarlar bu uygulamadakilerin yerine geçer. Uygulama yeniden başlar.';
 
   @override
-  String get holidayLailatAlMiraj => 'Miraç Kandili';
+  String get backupSaved => 'Yedek kaydedildi';
 
   @override
-  String get holidayLailatAlBarat => 'Berat Kandili';
+  String get backupFailed => 'Dosya okunamadı ya da yazılamadı';
 
   @override
-  String get holidayLailatAlQadr => 'Kadir Gecesi';
+  String get backupWrongFile => 'Bu bir Prayly yedeği değil';
 
   @override
-  String get holidayAshura => 'Aşure Günü';
+  String get soundEzanHint =>
+      'Ezanın sonu: iki tekbir ve lâ ilâhe illallah. Beş vakit girdiğinde okunur. İmsak, güneş ve vakit öncesi bildirimlerde telefonun sesi çalar.';
 
   @override
-  String get holidayArafa => 'Arefe Günü';
+  String get soundEzan => 'Ezan';
 
   @override
-  String get holidayRegaib => 'Regaip Kandili';
+  String get soundEzanInfo => '30 sn';
 
   @override
-  String get shareSuccess => '✅ Paylaşım başarılı!';
+  String get soundEzanShort => 'Ezan, sade okuyuş';
 
   @override
-  String shareError(String error) {
-    return '❌ Paylaşım hatası: $error';
+  String get soundEzanShortInfo => '14 sn';
+
+  @override
+  String get soundEzanBeyoglu => 'Beyoğlu, akşam ezanı';
+
+  @override
+  String get soundEzanBeyogluInfo => 'Sokaktan kayıt, 18 sn';
+
+  @override
+  String get soundEzanKalkan => 'Kalkan, akşam ezanı';
+
+  @override
+  String get soundEzanKalkanInfo => '16 sn';
+
+  @override
+  String get soundEzanKalkanYatsi => 'Kalkan, yatsı ezanı';
+
+  @override
+  String get soundEzanKalkanYatsiInfo => '37 sn';
+
+  @override
+  String get soundEzanAsim => 'Asim Javed';
+
+  @override
+  String get soundEzanAsimInfo => '34 sn';
+
+  @override
+  String get soundEzanKalkanSabah => 'Kalkan, sabah ezanı';
+
+  @override
+  String get soundEzanKalkanSabahInfo => '36 sn';
+
+  @override
+  String get soundEzanGocek => 'Göcek, sabah ezanı';
+
+  @override
+  String get soundEzanGocekInfo => '35 sn';
+
+  @override
+  String get soundEzanGocek2 => 'Göcek, sabah ezanı 2';
+
+  @override
+  String get soundEzanGocek2Info => 'Tekneden kayıt, 31 sn';
+
+  @override
+  String get soundEzanMardin => 'Mardin';
+
+  @override
+  String get soundEzanMardinInfo => '37 sn';
+
+  @override
+  String get soundGroupEzan => 'Ezan';
+
+  @override
+  String get soundNey => 'Ney';
+
+  @override
+  String get soundKanunMelody => 'Kanun ezgisi';
+
+  @override
+  String get soundUd => 'Ud';
+
+  @override
+  String get soundKalimba => 'Kalimba';
+
+  @override
+  String get soundBowl => 'Tas tınısı';
+
+  @override
+  String get soundGlass => 'Cam tınısı';
+
+  @override
+  String get soundChimes => 'Rüzgâr çanı';
+
+  @override
+  String get soundWater => 'Şadırvan';
+
+  @override
+  String get soundBirds => 'Seher kuşları';
+
+  @override
+  String get soundDrum => 'Ramazan davulu';
+
+  @override
+  String get soundPixelTune => 'Piksel ezgi';
+
+  @override
+  String get soundLongNey => 'Uzun ney';
+
+  @override
+  String get soundLongHint => 'Yaklaşık 20 saniye';
+
+  @override
+  String get soundGroupMelodies => 'Ezgiler';
+
+  @override
+  String get soundGroupBeeps => 'Kısa bipler';
+
+  @override
+  String get lookTitle => 'Görünüm';
+
+  @override
+  String get lookMode => 'Açık ya da koyu';
+
+  @override
+  String get lookPalette => 'Renk teması';
+
+  @override
+  String get lookHint =>
+      'Seçtiğin renkler cami sahnesine ve telefon widget’larına da işler.';
+
+  @override
+  String get paletteKandil => 'Kandil';
+
+  @override
+  String get paletteCini => 'Çini';
+
+  @override
+  String get paletteZumrut => 'Zümrüt';
+
+  @override
+  String get paletteGul => 'Gül';
+
+  @override
+  String get paletteSafran => 'Safran';
+
+  @override
+  String get paletteMermer => 'Mermer';
+
+  @override
+  String xpProgress(int xp, int total) {
+    return '$xp / $total XP';
   }
 
   @override
-  String shareCompletedSeries(String series) {
-    return '✅ Tamamlanan Seri: $series';
+  String get buildTitle => 'Caminin yapımı';
+
+  @override
+  String get stageDone => 'Yapıldı';
+
+  @override
+  String get streakLabel => 'günlük seri';
+
+  @override
+  String get streakNone => 'Bugün beş vakti işaretle, serin başlasın.';
+
+  @override
+  String questsDone(int done, int total) {
+    return '$done/$total tamam';
   }
 
   @override
-  String get dbSaveProfile => 'User profile kaydet';
-
-  @override
-  String get dbSaveCard => 'Kart kaydet';
-
-  @override
-  String get dbSaveAllCards => 'Tüm kartları kaydet';
-
-  @override
-  String get dbSaveStatistics => 'İstatistik kaydet';
-
-  @override
-  String get dbClose => 'Database\'i kapat';
-
-  @override
-  String get debugLoadingComplete => 'Gamification: Yükleme tamamlandı';
-
-  @override
-  String debugProfileError(String error) {
-    return 'Gamification profil yükleme hatası: $error';
+  String badgesEarned(int done, int total) {
+    return '$done/$total kazanıldı';
   }
 
   @override
-  String debugRepoError(String error) {
-    return 'Gamification Repository: _getUserProfileFromPrefs hata: $error';
+  String badgeNext(String tier, int count) {
+    return '$tier için $count kaldı';
   }
 
   @override
-  String debugSaveError(String error) {
-    return 'Gamification Repository: _saveUserProfileToPrefs hata: $error';
+  String get badgeMaxed => 'En üst kademe';
+
+  @override
+  String get navToday => 'Bugün';
+
+  @override
+  String get navMosques => 'Camiler';
+
+  @override
+  String get navLevel => 'Seviye';
+
+  @override
+  String get logAction => 'İşaretle';
+
+  @override
+  String get prayerTarawih => 'Teravih';
+
+  @override
+  String get prayerEid => 'Bayram namazı';
+
+  @override
+  String get holyMevlid => 'Mevlid Kandili';
+
+  @override
+  String get holyRegaip => 'Regaip Kandili';
+
+  @override
+  String get holyMirac => 'Miraç Kandili';
+
+  @override
+  String get holyBerat => 'Berat Kandili';
+
+  @override
+  String get holyKadir => 'Kadir Gecesi';
+
+  @override
+  String get currentLocation => 'Konumun';
+
+  @override
+  String get locating => 'Konum bulunuyor…';
+
+  @override
+  String get useMyLocation => 'Konumumu kullan';
+
+  @override
+  String get locationFailed =>
+      'Konum alınamadı. Konum iznini ve GPS’i kontrol et ya da şehrini ara.';
+
+  @override
+  String get searchCity => 'Şehir veya ilçe ara';
+
+  @override
+  String get searchOffline =>
+      'Arama için internet gerekli. Bağlantını kontrol edip yeniden yaz.';
+
+  @override
+  String timeUntil(String prayer) {
+    return '$prayer vaktine';
   }
 
   @override
-  String get storageDescription =>
-      'Dört durum: kılmadı (none), kaza, kıldı (kilindi), cemaatle.';
+  String get monthTitle => '30 günlük vakitler';
 
   @override
-  String get storageCreateTable => 'prayer_records';
+  String noticeLocation(String city) {
+    return 'Konum alınamıyor. Vakitler $city için gösteriliyor.';
+  }
 
   @override
-  String get storageDeleteOld => '30 günden eski kayıtları sil';
+  String get openSettings => 'Ayarları aç';
 
   @override
-  String get storageGetRecords => 'Belirli tarih aralığındaki kayıtları getir';
+  String get retry => 'Yeniden dene';
 
   @override
-  String get storageGetAllRecords => 'Tüm kayıtları getir';
+  String noticeHolyNight(String night) {
+    return 'Bu gece $night';
+  }
 
   @override
-  String get storageSaveRecord => 'Kayıt kaydet';
+  String kerahatSunrise(String time) {
+    return 'Kerahat vakti: güneş doğuyor. $time sonrasında namaz kılabilirsin.';
+  }
 
   @override
-  String get storageUpdateRecord => 'Kayıt güncelle';
+  String kerahatZenith(String time) {
+    return 'Kerahat vakti: öğle $time ile giriyor, nafile için bekle.';
+  }
 
   @override
-  String get storageDeleteRecord => 'Kayıt sil';
+  String kerahatSunset(String time) {
+    return 'Kerahat vakti: güneş $time ile batıyor. Kılmadıysan ikindiyi geciktirme.';
+  }
 
   @override
-  String get demoCollectionCard => 'Collection Card Demo';
+  String noticeYesterday(int count) {
+    return 'Dünden $count vakit işaretlenmemiş.';
+  }
 
   @override
-  String get demoModernCard => 'Modern Card Demo';
+  String get complete => 'Tamamla';
 
   @override
-  String get demoFloatingGlass => 'Floating Glass Demo';
+  String daysCount(int count) {
+    return '$count gün';
+  }
 
   @override
-  String get demoHolographic => 'Holographic Demo';
+  String get settingsTitle => 'Ayarlar';
 
   @override
-  String get demoNeonOutline => 'Neon Outline Demo';
+  String get whereQuestion => 'Nerede kıldın?';
 
   @override
-  String get demoPixelCard => 'Pixel Card Demo';
+  String get howQuestion => 'Nasıl kıldın?';
 
   @override
-  String get demoPixelFrame => 'Pixel Frame Demo';
+  String get notAtMosque => 'Camide değil';
 
   @override
-  String get demoCardShowcase => 'Card Showcase Demo';
+  String get otherMosque => 'Başka cami';
 
   @override
-  String get raritySiradan => 'Sıradan';
+  String get unnamedMosque => 'İsimsiz cami';
 
   @override
-  String get rarityNadir => 'Nadir';
+  String get prayedHint => 'Vaktinde, tek başına';
 
   @override
-  String get rarityPro => 'Pro';
+  String get congregationHint => 'Vaktinde, cemaatle';
 
   @override
-  String get rarityGizemli => 'Gizemli';
+  String get makeupHint => 'Vakti çıktıktan sonra';
 
   @override
-  String get rarityEfsane => 'Efsane';
+  String get deleteRecord => 'Kaydı sil';
 
   @override
-  String get rarityEpik => 'Epik';
+  String get recordUpdated => 'Kayıt güncellendi';
 
   @override
-  String get rarityTunc => 'Tunç';
+  String xpGained(int xp) {
+    return 'Allah kabul etsin. +$xp XP';
+  }
 
   @override
-  String get rarityGumus => 'Gümüş';
+  String xpAndBadge(int xp, String badge, String tier) {
+    return '+$xp XP · Yeni rozet: $badge ($tier)';
+  }
 
   @override
-  String get rarityAltin => 'Altın';
+  String levelN(int level) {
+    return 'Seviye $level';
+  }
 
   @override
-  String get rarityPlatin => 'Platin';
+  String mosqueGrew(String part) {
+    return 'Camine yeni bir bölüm eklendi: $part.';
+  }
 
   @override
-  String get rarityElmas => 'Elmas';
+  String get levelUpBody => 'Allah kabul etsin. Devam ettikçe camin büyüyor.';
 
   @override
-  String get rarityNur => 'Nûr';
+  String get continueLabel => 'Devam et';
 
   @override
-  String get raritySidre => 'Sidre';
+  String get mosqueSearchOrName => 'Cami ara veya adını yaz';
+
+  @override
+  String useMosqueName(String name) {
+    return '“$name” olarak kaydet';
+  }
+
+  @override
+  String get visitedMosques => 'Gittiğin camiler';
+
+  @override
+  String get nearbyMosques => 'Yakın camiler';
+
+  @override
+  String get mosquesFailed =>
+      'Camiler yüklenemedi. İnternet bağlantını kontrol et.';
+
+  @override
+  String get mosquesEmpty => '25 km içinde haritada kayıtlı cami bulunamadı.';
+
+  @override
+  String get qadaTitle => 'Kaza borcu';
+
+  @override
+  String get qadaNone => 'Kayıtlı kaza borcun yok';
+
+  @override
+  String qadaOwed(int count) {
+    return '$count vakit kaldı';
+  }
+
+  @override
+  String get qadaCardHint => 'Geçmiş borcunu gir, kıldıkça düş';
+
+  @override
+  String get qadaLeft => 'Kalan';
+
+  @override
+  String get qadaMadeUp => 'Kılınan';
+
+  @override
+  String qadaUnlogged(int count) {
+    return 'Son 30 günde $count vakit işaretlenmemiş. Kılmadıysan aşağıdan borcuna ekle.';
+  }
+
+  @override
+  String get qadaPrayedOne => 'Bir kaza kıldım';
+
+  @override
+  String get qadaCountLabel => 'Kaç vakit borcun var?';
+
+  @override
+  String get qadaEstimate => 'Gün sayısından hesapla';
+
+  @override
+  String get qadaEstimateLabel => 'Gün sayısı';
+
+  @override
+  String get qadaEstimateHelp =>
+      'Kılmadığın gün sayısını yaz. Her vaktin borcuna bu kadar eklenir.';
+
+  @override
+  String get previousMonth => 'Önceki ay';
+
+  @override
+  String get nextMonth => 'Sonraki ay';
+
+  @override
+  String get excusedDay => 'Muaf gün';
+
+  @override
+  String get excusedHint => 'Serin bozulmaz, kaza borcu sayılmaz';
+
+  @override
+  String get notYet => 'Vakti girmedi';
+
+  @override
+  String get last30Days => 'Son 30 gün';
+
+  @override
+  String weakestPrayer(String prayer) {
+    return 'En çok aksayan vakit: $prayer. Bu vakit için hatırlatma açmak iyi gelebilir.';
+  }
+
+  @override
+  String xpToLevel(int xp, int level) {
+    return 'Seviye $level için $xp XP';
+  }
+
+  @override
+  String streakHint(int best) {
+    return 'En uzun serin $best gün. Beş vakti tam her 7 günde bir kalkan kazanırsın; kalkan, kaçan bir günü karşılar.';
+  }
+
+  @override
+  String shieldsCount(int count) {
+    return '$count kalkan';
+  }
+
+  @override
+  String get questsToday => 'Bugünün hedefleri';
+
+  @override
+  String get questsWeek => 'Bu haftanın hedefleri';
+
+  @override
+  String get badgesTitle => 'Rozetler';
+
+  @override
+  String get howXpWorks => 'XP nasıl kazanılır?';
+
+  @override
+  String plusXp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String questOnTime(int count) {
+    return '$count vakti zamanında kıl';
+  }
+
+  @override
+  String get questMorning => 'Sabah namazını vaktinde kıl';
+
+  @override
+  String questCongregation(int count) {
+    return '$count vakti cemaatle kıl';
+  }
+
+  @override
+  String get questMosque => 'Bir vakti camide kıl';
+
+  @override
+  String get questWeekFriday => 'Cuma namazını cemaatle kıl';
+
+  @override
+  String questWeekFull(int count) {
+    return '$count gün beş vakti tamamla';
+  }
+
+  @override
+  String questWeekMorning(int count) {
+    return '$count gün sabah namazına kalk';
+  }
+
+  @override
+  String get questWeekActive => 'Her gün en az bir vakit işaretle';
+
+  @override
+  String get stage0 => 'Küçük mescit';
+
+  @override
+  String get stage1 => 'Ana kubbe';
+
+  @override
+  String get stage2 => 'İlk minare';
+
+  @override
+  String get stage3 => 'İkinci minare';
+
+  @override
+  String get stage4 => 'Yan kanatlar';
+
+  @override
+  String get stage5 => 'Servili bahçe';
+
+  @override
+  String get stage6 => 'Mahya ışıkları';
+
+  @override
+  String get stage7 => 'Dört minareli külliye';
+
+  @override
+  String get badgePrayers => 'İstikrar';
+
+  @override
+  String get badgePrayersDesc => 'Kılınan toplam vakit';
+
+  @override
+  String get badgeStreak => 'Kesintisiz';
+
+  @override
+  String get badgeStreakDesc => 'Üst üste beş vakti tam gün';
+
+  @override
+  String get badgeFullDays => 'Beş vakit';
+
+  @override
+  String get badgeFullDaysDesc => 'Beş vakti tamamlanan gün';
+
+  @override
+  String get badgeCongregation => 'Cemaat';
+
+  @override
+  String get badgeCongregationDesc => 'Cemaatle kılınan vakit';
+
+  @override
+  String get badgeMorning => 'Seher';
+
+  @override
+  String get badgeMorningDesc => 'Vaktinde kılınan sabah namazı';
+
+  @override
+  String get badgeMosques => 'Gezgin';
+
+  @override
+  String get badgeMosquesDesc => 'Namaz kılınan farklı cami';
+
+  @override
+  String get badgeRegular => 'Müdavim';
+
+  @override
+  String get badgeRegularDesc => 'Aynı camide kılınan vakit';
+
+  @override
+  String get badgeFriday => 'Cuma';
+
+  @override
+  String get badgeFridayDesc => 'Cemaatle kılınan cuma';
+
+  @override
+  String get badgeQada => 'Borcunu ödeyen';
+
+  @override
+  String get badgeQadaDesc => 'Kılınan kaza';
+
+  @override
+  String get badgeTarawih => 'Ramazan gecesi';
+
+  @override
+  String get badgeTarawihDesc => 'Kılınan teravih';
+
+  @override
+  String get badgeLocked => 'Henüz yok';
+
+  @override
+  String get xpHome => 'Vaktinde, tek başına';
+
+  @override
+  String get xpMosqueAlone => 'Camide, tek başına';
+
+  @override
+  String get xpCongregation => 'Cemaatle';
+
+  @override
+  String get xpMosqueCongregation => 'Camide cemaatle';
+
+  @override
+  String get xpQada => 'Kaza';
+
+  @override
+  String get xpNewMosque => 'Yeni bir cami';
+
+  @override
+  String get xpFullDay => 'Beş vakti tamamlanan gün';
+
+  @override
+  String get gameIntent =>
+      'Puanlar yalnızca düzenini görmen için. Kimseyle paylaşılmaz, sıralama yoktur.';
+
+  @override
+  String qiblaNoSensor(int deg) {
+    return 'Bu cihazda pusula yok. Kıble kuzeyden saat yönünde $deg°.';
+  }
+
+  @override
+  String get qiblaStarting => 'Pusula başlatılıyor…';
+
+  @override
+  String get qiblaFacing => 'Kıbleye dönüksün';
+
+  @override
+  String qiblaRight(int deg) {
+    return '$deg° sağa dön';
+  }
+
+  @override
+  String qiblaLeft(int deg) {
+    return '$deg° sola dön';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'Pusula kararsız. Telefonu havada 8 çizerek oynat, metal ve mıknatıstan uzak dur.';
+
+  @override
+  String qiblaFacts(String deg, int km) {
+    return 'Kıble $deg° · Kâbe’ye $km km';
+  }
+
+  @override
+  String get compassN => 'K';
+
+  @override
+  String get compassE => 'D';
+
+  @override
+  String get compassS => 'G';
+
+  @override
+  String get compassW => 'B';
+
+  @override
+  String mosquesCityCenter(String city) {
+    return 'Uzaklıklar $city merkezine göre.';
+  }
+
+  @override
+  String showAll(int count) {
+    return '$count caminin tümünü göster';
+  }
+
+  @override
+  String reachWalk(int min) {
+    return 'Yürüyerek $min dk';
+  }
+
+  @override
+  String reachLeaveIn(int min, String prayer) {
+    return '$prayer için en geç $min dk sonra çık';
+  }
+
+  @override
+  String reachNow(String prayer) {
+    return '$prayer için şimdi çık';
+  }
+
+  @override
+  String reachLate(String prayer, int min) {
+    return 'Yürürsen $prayer vaktinden $min dk sonra varırsın';
+  }
+
+  @override
+  String get directions => 'Yol tarifi';
+
+  @override
+  String get cantOpenMaps => 'Harita uygulaması açılamadı';
+
+  @override
+  String prayedHere(int count) {
+    return 'Burada $count vakit kıldın.';
+  }
+
+  @override
+  String loggedHere(String prayer) {
+    return '$prayer namazını burada kıldım';
+  }
+
+  @override
+  String get goTogether => 'Birlikte gidelim';
+
+  @override
+  String get spotGate => 'Ana kapı';
+
+  @override
+  String get spotFountain => 'Şadırvan';
+
+  @override
+  String get spotCourtyard => 'Avlu';
+
+  @override
+  String get signalOnMyWay => 'Yoldayım';
+
+  @override
+  String get signalLate => '5 dk gecikeceğim';
+
+  @override
+  String get signalHere => 'Geldim';
+
+  @override
+  String get signalCantCome => 'Gelemiyorum';
+
+  @override
+  String get signalTea => 'Sonra çay içelim';
+
+  @override
+  String get errorNetwork =>
+      'Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.';
+
+  @override
+  String get errorPlanGone => 'Bu buluşma artık yok.';
+
+  @override
+  String get errorPlanFull => 'Bu buluşma doldu (en çok 12 kişi).';
+
+  @override
+  String get errorBadTime =>
+      'Buluşma saati geçmiş. Daha kısa bir süre veya sonraki vakti seç.';
+
+  @override
+  String get errorTooManyPlans => 'Aynı anda en çok 5 buluşma açabilirsin.';
+
+  @override
+  String get errorSuspended => 'Hesabın bildirimler nedeniyle incelemede.';
+
+  @override
+  String get errorServer =>
+      'Sunucu isteği tamamlayamadı. Biraz sonra yeniden dene.';
+
+  @override
+  String get tomorrow => 'Yarın';
+
+  @override
+  String inviteText(
+    String day,
+    String prayer,
+    String mosque,
+    String time,
+    String spot,
+    String link,
+  ) {
+    return '$day $prayer namazına birlikte gidelim mi?\nCami: $mosque\nSaat $time, buluşma yeri: $spot\n$link';
+  }
+
+  @override
+  String get planPublished => 'Buluşma açıldı. Katılanlar aşağıda görünecek.';
+
+  @override
+  String get planWhichPrayer => 'Hangi vakit?';
+
+  @override
+  String get planHowEarly => 'Ne kadar önce buluşalım?';
+
+  @override
+  String get planWhere => 'Camide nerede?';
+
+  @override
+  String minutesBefore(int min) {
+    return '$min dk önce';
+  }
+
+  @override
+  String planSummary(String time, String spot) {
+    return 'Saat $time, $spot';
+  }
+
+  @override
+  String get inviteFriends => 'Tanıdıklarını davet et';
+
+  @override
+  String get openToCommunity => 'Aynı camiye gidenlere aç';
+
+  @override
+  String get companionTitle => 'Birlikte gidelim';
+
+  @override
+  String get companionNotReady =>
+      'Bir camiye dokunup “Birlikte gidelim” ile tanıdıklarını davet edebilirsin. Aynı camiye giden yeni kişilerle tanışma bölümü, topluluk sunucusu kurulunca açılacak.';
+
+  @override
+  String get companionIntro =>
+      'Aynı camiye giden kişilerle namaza birlikte gitmek için buluşma aç ya da açılmış birine katıl.';
+
+  @override
+  String get companionJoin => 'Birlikte’ye katıl';
+
+  @override
+  String get companionEmpty =>
+      'Yakınında açık buluşma yok. Bir camiye dokunup ilkini sen aç.';
+
+  @override
+  String planLine(String day, String prayer, String time, String spot) {
+    return '$day $prayer · saat $time · $spot';
+  }
+
+  @override
+  String hostName(String name) {
+    return '$name (açan)';
+  }
+
+  @override
+  String get planCancel => 'Buluşmayı iptal et';
+
+  @override
+  String get planLeave => 'Ayrıl';
+
+  @override
+  String get planJoin => 'Katıl';
+
+  @override
+  String get reportTitle => 'Engelle ve bildir';
+
+  @override
+  String reportBody(String name) {
+    return '$name ile birbirinizi artık görmezsiniz ve hesabı incelemeye alınır.';
+  }
+
+  @override
+  String get reportAction => 'Engelle';
+
+  @override
+  String get companionRules =>
+      'Yalnızca ilk adın, açtığın buluşmalar ve seçtiğin hazır mesajlar görünür. Konumun ve namaz kayıtların kimseye gösterilmez; yakındaki buluşmaları bulmak için sunucuya yaklaşık konumun (1 km) gider. Buluşma yeri her zaman caminin kendisidir.';
+
+  @override
+  String get companionName => 'Görünen ad';
+
+  @override
+  String get companionNameHelp => 'Soyadını yazma';
+
+  @override
+  String get circleMen => 'Erkekler';
+
+  @override
+  String get circleWomen => 'Kadınlar';
+
+  @override
+  String get circleHelp =>
+      'Yalnızca seçtiğin gruptakiler seni görür. Sonradan değişmez.';
+
+  @override
+  String get companionAdult => '18 yaşından büyüğüm';
+
+  @override
+  String get companionAccept => 'Kabul et ve katıl';
+
+  @override
+  String get companionDelete => 'Birlikte hesabını sil';
+
+  @override
+  String get companionDeleteBody =>
+      'Adın, açtığın buluşmalar ve katılımların sunucudan silinir. Bu işlem geri alınamaz.';
+
+  @override
+  String get settingsTimes => 'Vakitler';
+
+  @override
+  String get settingsLook => 'Görünüm';
+
+  @override
+  String get methodTitle => 'Hesaplama yöntemi';
+
+  @override
+  String get languageTitle => 'Dil';
+
+  @override
+  String get notifPaused => 'Kapalı';
+
+  @override
+  String get notifSubtitle => 'Hatırlatma zamanı ve sesi';
+
+  @override
+  String get watchTitle => 'Akıllı saat';
+
+  @override
+  String get watchChecking => 'Saat aranıyor…';
+
+  @override
+  String get watchReady => 'Saatindeki Prayly bağlı';
+
+  @override
+  String get watchNoApp => 'Saat bağlı, Prayly yüklü değil';
+
+  @override
+  String get watchNone => 'Bağlı saat yok';
+
+  @override
+  String get watchHint =>
+      'Saatte Prayly kutucuğunu (tile) ve saat yüzü bileşenini ekleyebilir, kıble pusulasını açabilirsin.';
+
+  @override
+  String get watchSync => 'Vakitleri şimdi gönder';
+
+  @override
+  String get watchSynced => 'Vakitler saate gönderildi';
+
+  @override
+  String get watchCheckAgain => 'Yeniden ara';
+
+  @override
+  String get privacyNote =>
+      'Namaz kayıtların yalnızca bu telefonda durur. Cami ve şehir araması için yaklaşık konumun harita servisine gönderilir.';
+
+  @override
+  String get photoFailed => 'Fotoğraf eklenemedi';
+
+  @override
+  String get changePhoto => 'Fotoğrafı değiştir';
+
+  @override
+  String get addName => 'Adını ekle';
+
+  @override
+  String get editName => 'Adı düzenle';
+
+  @override
+  String get nameLabel => 'Adın';
+
+  @override
+  String get notifEnabled => 'Namaz bildirimleri';
+
+  @override
+  String get inPrayerMode => 'Namazdayım';
+
+  @override
+  String get inPrayerHint =>
+      'Telefonu sessize alır, yaklaşan bildirimleri 5 dk geciktirir. Bitince kapat.';
+
+  @override
+  String get notifAllPrayers => 'Tüm vakitler';
+
+  @override
+  String get notifPerPrayer => 'Vakte özel';
+
+  @override
+  String get notifSameAsAll => 'Tüm vakitlerle aynı';
+
+  @override
+  String get notifReset => 'Özel ayarı kaldır';
+
+  @override
+  String get onbWelcomeTitle => 'Vaktini bil, düzenini kur';
+
+  @override
+  String get onbWelcomeBody =>
+      'Namaz vakitleri, takip, yakın camiler ve kıble. Her kılınan vakit camide bir ışık yakar.';
+
+  @override
+  String get onbPlaceTitle => 'Neredesin?';
+
+  @override
+  String get onbPlaceBody =>
+      'Vakitler ve kıble bulunduğun yere göre hesaplanır.';
+
+  @override
+  String get onbNameTitle => 'Sana nasıl seslenelim?';
+
+  @override
+  String get onbNameBody =>
+      'İstersen boş bırak. Adın yalnızca bu telefonda kalır.';
+
+  @override
+  String get onbStart => 'Başla';
 }

@@ -1,373 +1,120 @@
 import 'package:flutter/material.dart';
-import 'dart:io';
-import '../../../../gen_l10n/app_localizations.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../shared/l10n_ext.dart';
+import '../../../../shared/ui.dart';
+import '../../../mosques/presentation/mosques_controller.dart';
+import '../../../prayer_times/presentation/controllers/prayer_times_controller.dart';
 import '../../data/prayer_tracker_storage.dart';
-import '../../../../shared/widgets/pixel/pixel_app_bar.dart';
-import '../../../../shared/widgets/pixel/pixel_primitives.dart';
+import '../controllers/tracker_controller.dart';
 
-class MosquePicker extends StatefulWidget {
-  final Function(PrayerLocation) onLocationSelected;
-  final List<PrayerLocation> savedLocations;
+/// Pick a visited mosque, a nearby one from the map, or type a name.
+Future<PrayerLocation?> showMosquePicker(BuildContext context) =>
+    showModalBottomSheet<PrayerLocation>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) =>
+          const FractionallySizedBox(heightFactor: .85, child: _MosquePicker()),
+    );
 
-  const MosquePicker({
-    super.key,
-    required this.onLocationSelected,
-    required this.savedLocations,
-  });
+String formatDistance(double metres) => metres < 1000
+    ? '${(metres / 10).round() * 10} m'
+    : '${(metres / 1000).toStringAsFixed(1)} km';
+
+class _MosquePicker extends StatefulWidget {
+  const _MosquePicker();
 
   @override
-  State<MosquePicker> createState() => _MosquePickerState();
+  State<_MosquePicker> createState() => _MosquePickerState();
 }
 
-class _MosquePickerState extends State<MosquePicker> {
-  final _nameController = TextEditingController();
-  String? _selectedImagePath;
-  final ImagePicker _picker = ImagePicker();
-  bool _isAddingNew = false;
+class _MosquePickerState extends State<_MosquePicker> {
+  String _query = '';
 
   @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _pickImageFromGallery() async {
-    try {
-      final XFile? image = await _picker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 1024,
-        maxHeight: 1024,
-        imageQuality: 85,
-      );
-
-      if (image != null) {
-        setState(() {
-          _selectedImagePath = image.path;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.mosquePickerImageError(e.toString()))),
-        );
-      }
-    }
-  }
-
-  Future<void> _takePhoto() async {
-    try {
-      final XFile? image = await _picker.pickImage(
-        source: ImageSource.camera,
-        maxWidth: 1024,
-        maxHeight: 1024,
-        imageQuality: 85,
-      );
-
-      if (image != null) {
-        setState(() {
-          _selectedImagePath = image.path;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.mosquePickerImageError(e.toString()))),
-        );
-      }
-    }
-  }
-
-  void _showImageOptions() {
-    showModalBottomSheet(
-      context: context,
-      builder: (BuildContext context) {
-        return Padding(
-          padding: const EdgeInsets.all(16),
-          child: PixelPanel(
-            outlineOnly: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerTitle,
-                  fontSize: 14,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    PixelButton(
-                      AppLocalizations.of(
-                        context,
-                      )!.mosquePickerSelectFromGallery,
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _pickImageFromGallery();
-                      },
-                    ),
-                    PixelButton(
-                      AppLocalizations.of(context)!.profileSelectFromGallery,
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _takePhoto();
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  void _saveNewMosque() {
-    final name = _nameController.text.trim();
-    if (name.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.mosquePickerEnterName),
-        ),
-      );
-      return;
-    }
-
-    // Check if mosque name already exists
-    final existingMosque = widget.savedLocations.firstWhere(
-      (mosque) => mosque.name.toLowerCase() == name.toLowerCase(),
-      orElse: () => PrayerLocation(name: '', firstVisited: DateTime.now()),
-    );
-
-    if (existingMosque.name.isNotEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.mosquePickerNameExists),
-        ),
-      );
-      return;
-    }
-
-    final location = PrayerLocation(
-      name: name,
-      imagePath: _selectedImagePath,
-      firstVisited: DateTime.now(),
-    );
-
-    widget.onLocationSelected(location);
+  void initState() {
+    super.initState();
+    final place = context.read<PrayerTimesController>().place;
+    final mosques = context.read<MosquesController>();
+    WidgetsBinding.instance.addPostFrameCallback((_) => mosques.ensure(place));
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: PixelAppBar(title: l10n.mosquePickerTitle),
-      body: _isAddingNew ? _buildAddNewMosqueForm() : _buildSavedMosquesList(),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          setState(() {
-            _isAddingNew = !_isAddingNew;
-          });
-        },
-        icon: const Icon(Icons.add),
-        label: Text(l10n.mosquePickerAddNewLabel),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-    );
-  }
+    final l10n = context.l10n;
+    final nearby = context.watch<MosquesController>();
+    final visited = context.watch<TrackerController>().mosques;
+    final q = _query.trim().toLowerCase();
+    bool hit(String? name) => (name ?? '').toLowerCase().contains(q);
 
-  Widget _buildSavedMosquesList() {
-    if (widget.savedLocations.isEmpty) {
-      return Center(
-        child: PixelPanel(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              PixelBox(
-                padding: const EdgeInsets.all(12),
-                color: Colors.transparent,
-                borderColor: Theme.of(context).colorScheme.primary,
-                child: Icon(
-                  Icons.mosque,
-                  size: 64,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              PixelLabel(
-                AppLocalizations.of(context)!.mosquePickerNoSaved,
-                fontSize: 12,
-              ),
-              const SizedBox(height: 6),
-              PixelLabel(
-                AppLocalizations.of(context)!.mosquePickerNote,
-                fontSize: 9,
-              ),
-            ],
+    void pick(PrayerLocation l) => Navigator.of(context).pop(l);
+
+    final visitedHits = visited.reversed.where((m) => hit(m.name)).toList();
+    final visitedIds = visited.map((m) => m.uniqueId).toSet();
+    final nearHits = [
+      for (final m in nearby.mosques)
+        if (hit(m.name) &&
+            !visitedIds.contains(m.toLocation(l10n.unnamedMosque).uniqueId))
+          m,
+    ];
+
+    return ListView(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        0,
+        16,
+        24 + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      children: [
+        TextField(
+          onChanged: (v) => setState(() => _query = v),
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(
+            labelText: l10n.mosqueSearchOrName,
+            prefixIcon: const Icon(Icons.search),
           ),
         ),
-      );
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.all(12),
-      itemCount: widget.savedLocations.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 8),
-      itemBuilder: (context, index) {
-        final mosque = widget.savedLocations[index];
-        return PixelNavTile(
-          icon: Icons.mosque,
-          title: mosque.name,
-          subtitle: AppLocalizations.of(context)!.mosquePickerFirstVisit(
-            mosque.firstVisited.day.toString(),
-            mosque.firstVisited.month.toString(),
-            mosque.firstVisited.year.toString(),
-          ),
-          onTap: () => widget.onLocationSelected(mosque),
-        );
-      },
-    );
-  }
-
-  Widget _buildAddNewMosqueForm() {
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PixelPanel(
-            outlineOnly: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerAddNewTitle,
-                  fontSize: 14,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-
-                GestureDetector(
-                  onTap: _showImageOptions,
-                  child: PixelBox(
-                    padding: const EdgeInsets.all(8),
-                    radius: 8,
-                    child: _selectedImagePath != null
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(6),
-                            child: Image.file(
-                              File(_selectedImagePath!),
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: 140,
-                            ),
-                          )
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.add_a_photo,
-                                size: 40,
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(height: 8),
-                              PixelLabel(
-                                AppLocalizations.of(
-                                  context,
-                                )!.mosquePickerSelectFromGallery,
-                                fontSize: 11,
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 4),
-                              PixelLabel(
-                                AppLocalizations.of(
-                                  context,
-                                )!.mosquePickerOptional,
-                                fontSize: 9,
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerNameLabel,
-                  fontSize: 10,
-                ),
-                const SizedBox(height: 6),
-                PixelBox(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 6,
-                  ),
-                  child: TextField(
-                    controller: _nameController,
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: AppLocalizations.of(
-                        context,
-                      )!.mosquePickerHintExample,
-                    ),
-                    textCapitalization: TextCapitalization.words,
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-
-                PixelButton(
-                  AppLocalizations.of(context)!.mosquePickerSaveMosque,
-                  onPressed: _saveNewMosque,
-                ),
-              ],
+        if (_query.trim().length > 1)
+          ListTile(
+            leading: const Icon(Icons.add),
+            title: Text(l10n.useMosqueName(_query.trim())),
+            onTap: () => pick(
+              PrayerLocation(
+                name: _query.trim(),
+                firstVisited: DateTime.now(),
+              ),
             ),
           ),
-
-          const SizedBox(height: 12),
-
-          PixelPanel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.info,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: 8),
-                    PixelLabel(
-                      AppLocalizations.of(context)!.mosquePickerInfoLabel,
-                      fontSize: 11,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerNote,
-                  fontSize: 9,
-                ),
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerOptional,
-                  fontSize: 9,
-                ),
-                PixelLabel(
-                  AppLocalizations.of(context)!.mosquePickerNameUnique,
-                  fontSize: 9,
-                ),
-              ],
+        if (visitedHits.isNotEmpty) ...[
+          SectionTitle(l10n.visitedMosques),
+          for (final m in visitedHits)
+            ListTile(
+              leading: const Icon(Icons.history),
+              title: Text(m.name),
+              onTap: () => pick(m),
             ),
-          ),
         ],
-      ),
+        SectionTitle(l10n.nearbyMosques),
+        if (nearby.loading && nearby.mosques.isEmpty)
+          const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (nearby.mosques.isEmpty)
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(nearby.failed ? l10n.mosquesFailed : l10n.mosquesEmpty),
+          ),
+        for (final m in nearHits)
+          ListTile(
+            leading: const Icon(Icons.mosque_outlined),
+            title: Text(m.name ?? l10n.unnamedMosque),
+            subtitle: m.area == null ? null : Text(m.area!),
+            trailing: Text(formatDistance(m.distance)),
+            onTap: () => pick(m.toLocation(l10n.unnamedMosque)),
+          ),
+      ],
     );
   }
 }

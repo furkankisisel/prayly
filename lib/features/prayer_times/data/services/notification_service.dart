@@ -1,19 +1,47 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter/services.dart';
-import 'dart:io' show Platform;
-import 'dart:io' as io;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import '../../../../gen_l10n/app_localizations.dart';
+import '../../../../shared/l10n_ext.dart';
 import 'package:timezone/timezone.dart' as tz;
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_10y.dart' as tzdata;
 import '../../domain/entities/prayer_time.dart';
 import '../../domain/entities/daily_prayer_times.dart';
 
-/// Desteklenen bildirim sesi seçenekleri. Android için raw/ klasörüne ilgili
-/// dosya eklenmeli (örn: android/app/src/main/res/raw/soft_bell.wav)
-/// iOS için aynı isimde (örn soft_bell.aiff) Runner projesine eklenmeli.
+/// Notification sounds. The name is what gets stored, so never rename one.
+///
+/// Those with a [file] exist twice: assets/sounds (preview in the app) and
+/// Android's res/raw (the alert). docs/SESLER.md says where each is from.
 enum PrayerNotificationSound {
   system,
+
+  // Recorded calls to prayer: the last takbir and "la ilaha illallah".
+  ezan('sound_ezan'),
+  ezanShort('sound_ezan_short'),
+  ezanBeyoglu('sound_ezan_beyoglu'),
+  ezanKalkan('sound_ezan_kalkan'),
+  ezanKalkanYatsi('sound_ezan_kalkan_yatsi'),
+  ezanAsim('sound_ezan_asim'),
+  ezanKalkanSabah('sound_ezan_kalkan_sabah'),
+  ezanGocek('sound_ezan_gocek'),
+  ezanGocek2('sound_ezan_gocek2'),
+  ezanMardin('sound_ezan_mardin'),
+
+  // Made by scripts/make_sounds.py.
+  ney('sound_ney'),
+  kanunMelody('sound_kanun'),
+  ud('sound_ud'),
+  kalimba('sound_kalimba'),
+  bowl('sound_bowl'),
+  glass('sound_glass'),
+  chimes('sound_chimes'),
+  water('sound_water'),
+  birds('sound_birds'),
+  drum('sound_drum'),
+  pixelTune('sound_pixel'),
+  longNey('sound_long_ney'),
+
+  // The short beeps of the first versions.
   softBell,
   softBellAlt,
   shortAdhan,
@@ -28,47 +56,16 @@ enum PrayerNotificationSound {
   clearSound,
   systemAlarm,
   systemNotification,
-  systemRingtone,
+  systemRingtone;
+
+  final String? file;
+  const PrayerNotificationSound([this.file]);
 }
 
 extension PrayerNotificationSoundX on PrayerNotificationSound {
+  bool get isEzan => file?.startsWith('sound_ezan') ?? false;
+
   String get id => name; // prefs anahtarı olarak
-  String get label {
-    switch (this) {
-      case PrayerNotificationSound.system:
-        return 'system';
-      case PrayerNotificationSound.softBell:
-        return 'softBell';
-      case PrayerNotificationSound.softBellAlt:
-        return 'softBellAlt';
-      case PrayerNotificationSound.shortAdhan:
-        return 'shortAdhan';
-      case PrayerNotificationSound.natureBell:
-        return 'natureBell';
-      case PrayerNotificationSound.gentleChime:
-        return 'gentleChime';
-      case PrayerNotificationSound.qanun:
-        return 'qanun';
-      case PrayerNotificationSound.single8:
-        return 'single8';
-      case PrayerNotificationSound.twoNoteA:
-        return 'twoNoteA';
-      case PrayerNotificationSound.twoNoteB:
-        return 'twoNoteB';
-      case PrayerNotificationSound.softMix:
-        return 'softMix';
-      case PrayerNotificationSound.warm8bitAlt:
-        return 'warm8bitAlt';
-      case PrayerNotificationSound.clearSound:
-        return 'clearSound';
-      case PrayerNotificationSound.systemAlarm:
-        return 'systemAlarm';
-      case PrayerNotificationSound.systemNotification:
-        return 'systemNotification';
-      case PrayerNotificationSound.systemRingtone:
-        return 'systemRingtone';
-    }
-  }
 
   /// Localized display name using current locale from context.
   String displayName(BuildContext context) {
@@ -76,6 +73,50 @@ extension PrayerNotificationSoundX on PrayerNotificationSound {
     switch (this) {
       case PrayerNotificationSound.system:
         return l10n.soundNameSystem;
+      case PrayerNotificationSound.ezan:
+        return l10n.soundEzan;
+      case PrayerNotificationSound.ezanShort:
+        return l10n.soundEzanShort;
+      case PrayerNotificationSound.ezanBeyoglu:
+        return l10n.soundEzanBeyoglu;
+      case PrayerNotificationSound.ezanKalkan:
+        return l10n.soundEzanKalkan;
+      case PrayerNotificationSound.ezanKalkanYatsi:
+        return l10n.soundEzanKalkanYatsi;
+      case PrayerNotificationSound.ezanAsim:
+        return l10n.soundEzanAsim;
+      case PrayerNotificationSound.ezanKalkanSabah:
+        return l10n.soundEzanKalkanSabah;
+      case PrayerNotificationSound.ezanGocek:
+        return l10n.soundEzanGocek;
+      case PrayerNotificationSound.ezanGocek2:
+        return l10n.soundEzanGocek2;
+      case PrayerNotificationSound.ezanMardin:
+        return l10n.soundEzanMardin;
+      case PrayerNotificationSound.ney:
+        return l10n.soundNey;
+      case PrayerNotificationSound.kanunMelody:
+        return l10n.soundKanunMelody;
+      case PrayerNotificationSound.ud:
+        return l10n.soundUd;
+      case PrayerNotificationSound.kalimba:
+        return l10n.soundKalimba;
+      case PrayerNotificationSound.bowl:
+        return l10n.soundBowl;
+      case PrayerNotificationSound.glass:
+        return l10n.soundGlass;
+      case PrayerNotificationSound.chimes:
+        return l10n.soundChimes;
+      case PrayerNotificationSound.water:
+        return l10n.soundWater;
+      case PrayerNotificationSound.birds:
+        return l10n.soundBirds;
+      case PrayerNotificationSound.drum:
+        return l10n.soundDrum;
+      case PrayerNotificationSound.pixelTune:
+        return l10n.soundPixelTune;
+      case PrayerNotificationSound.longNey:
+        return l10n.soundLongNey;
       case PrayerNotificationSound.softBell:
         return l10n.soundNameSoftBell;
       case PrayerNotificationSound.softBellAlt:
@@ -117,6 +158,29 @@ extension PrayerNotificationSoundX on PrayerNotificationSound {
       case PrayerNotificationSound.systemNotification:
       case PrayerNotificationSound.systemRingtone:
         return null;
+      case PrayerNotificationSound.ezan:
+      case PrayerNotificationSound.ezanShort:
+      case PrayerNotificationSound.ezanBeyoglu:
+      case PrayerNotificationSound.ezanKalkan:
+      case PrayerNotificationSound.ezanKalkanYatsi:
+      case PrayerNotificationSound.ezanAsim:
+      case PrayerNotificationSound.ezanKalkanSabah:
+      case PrayerNotificationSound.ezanGocek:
+      case PrayerNotificationSound.ezanGocek2:
+      case PrayerNotificationSound.ezanMardin:
+      case PrayerNotificationSound.ney:
+      case PrayerNotificationSound.kanunMelody:
+      case PrayerNotificationSound.ud:
+      case PrayerNotificationSound.kalimba:
+      case PrayerNotificationSound.bowl:
+      case PrayerNotificationSound.glass:
+      case PrayerNotificationSound.chimes:
+      case PrayerNotificationSound.water:
+      case PrayerNotificationSound.birds:
+      case PrayerNotificationSound.drum:
+      case PrayerNotificationSound.pixelTune:
+      case PrayerNotificationSound.longNey:
+        return file;
       case PrayerNotificationSound.softBell:
         return 'snd_0_4_second_soft_8_bi_2_1757184395518';
       case PrayerNotificationSound.softBellAlt:
@@ -151,7 +215,29 @@ extension PrayerNotificationSoundX on PrayerNotificationSound {
       case PrayerNotificationSound.systemAlarm:
       case PrayerNotificationSound.systemNotification:
       case PrayerNotificationSound.systemRingtone:
-        return null;
+      case PrayerNotificationSound.ezan:
+      case PrayerNotificationSound.ezanShort:
+      case PrayerNotificationSound.ezanBeyoglu:
+      case PrayerNotificationSound.ezanKalkan:
+      case PrayerNotificationSound.ezanKalkanYatsi:
+      case PrayerNotificationSound.ezanAsim:
+      case PrayerNotificationSound.ezanKalkanSabah:
+      case PrayerNotificationSound.ezanGocek:
+      case PrayerNotificationSound.ezanGocek2:
+      case PrayerNotificationSound.ezanMardin:
+      case PrayerNotificationSound.ney:
+      case PrayerNotificationSound.kanunMelody:
+      case PrayerNotificationSound.ud:
+      case PrayerNotificationSound.kalimba:
+      case PrayerNotificationSound.bowl:
+      case PrayerNotificationSound.glass:
+      case PrayerNotificationSound.chimes:
+      case PrayerNotificationSound.water:
+      case PrayerNotificationSound.birds:
+      case PrayerNotificationSound.drum:
+      case PrayerNotificationSound.pixelTune:
+      case PrayerNotificationSound.longNey:
+        return null; // iOS cannot play Ogg, so it uses its own sound
       case PrayerNotificationSound.softBell:
         return '0.4_second_soft_8-bi-#2-1757184395518.wav';
       case PrayerNotificationSound.softBellAlt:
@@ -184,15 +270,15 @@ extension PrayerNotificationSoundX on PrayerNotificationSound {
     switch (this) {
       case PrayerNotificationSound.systemAlarm:
         return UriAndroidNotificationSound(
-          'android.resource://com.android.providers.settings/raw/alarm',
+          'content://settings/system/alarm_alert',
         );
       case PrayerNotificationSound.systemNotification:
         return UriAndroidNotificationSound(
-          'android.resource://com.android.providers.settings/raw/notification',
+          'content://settings/system/notification_sound',
         );
       case PrayerNotificationSound.systemRingtone:
         return UriAndroidNotificationSound(
-          'android.resource://com.android.providers.settings/raw/ringtone',
+          'content://settings/system/ringtone',
         );
       default:
         return null;
@@ -200,423 +286,246 @@ extension PrayerNotificationSoundX on PrayerNotificationSound {
   }
 }
 
+/// User choices that decide which alarms exist.
+class NotificationPrefs {
+  final bool paused;
+  final bool onTime;
+  final bool pre;
+  final int preMinutes;
+  final PrayerNotificationSound sound;
+
+  /// { prayerName: { onTime, pre, preMinutes, sound, soundOnTime, soundPre } }
+  final Map<String, Map<String, dynamic>> perPrayer;
+
+  /// While set, alarms due within the next half hour are pushed back.
+  final Duration? delaySoon;
+
+  const NotificationPrefs({
+    this.paused = false,
+    this.onTime = true,
+    this.pre = false,
+    this.preMinutes = 10,
+    this.sound = PrayerNotificationSound.system,
+    this.perPrayer = const {},
+    this.delaySoon,
+  });
+}
+
+/// One alarm to hand to the OS. Pure data so planning can be unit-tested.
+class PlannedNotification {
+  final int id;
+  final PrayerTime prayer;
+  final DateTime at;
+
+  /// Null for the on-time alert, otherwise minutes before the prayer.
+  final int? minutesBefore;
+  final PrayerNotificationSound sound;
+
+  const PlannedNotification({
+    required this.id,
+    required this.prayer,
+    required this.at,
+    required this.minutesBefore,
+    required this.sound,
+  });
+}
+
 class PrayerNotificationService {
+  static const _firstId = 1000;
+  static const _lastId = 1999;
+
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
-  PrayerNotificationSound selectedSound = PrayerNotificationSound.system;
+  static bool _tzReady = false;
+
+  /// Serialises schedule calls so quick setting changes cannot interleave.
+  Future<void> _queue = Future.value();
+  int _generation = 0;
+
+  static PrayerNotificationSound? _sound(Object? id) {
+    for (final s in PrayerNotificationSound.values) {
+      if (s.id == id) return s;
+    }
+    return null;
+  }
+
+  /// A call to prayer may only announce that a prayer has begun: never a
+  /// reminder beforehand, nor sunrise.
+  static PrayerNotificationSound _notEzan(PrayerNotificationSound s) =>
+      s.isEzan ? PrayerNotificationSound.system : s;
+
+  static List<PlannedNotification> plan(
+    List<DailyPrayerTimes> days,
+    NotificationPrefs prefs,
+    DateTime now, {
+    int limit = 120,
+  }) {
+    if (prefs.paused) return const [];
+    final out = <PlannedNotification>[];
+    DateTime shift(DateTime t) {
+      final delay = prefs.delaySoon;
+      if (delay == null || t.difference(now).inMinutes > 30) return t;
+      return t.add(delay);
+    }
+
+    for (var d = 0; d < days.length; d++) {
+      for (var i = 0; i < days[d].times.length; i++) {
+        final p = days[d].times[i];
+        if (!p.time.isAfter(now)) continue;
+        final o = prefs.perPrayer[p.name];
+        final id = _firstId + d * 40 + i * 2;
+        if (o?['onTime'] as bool? ?? prefs.onTime) {
+          out.add(
+            PlannedNotification(
+              id: id,
+              prayer: p,
+              at: shift(p.time),
+              minutesBefore: null,
+              sound:
+                  _sound(o?['soundOnTime'] ?? o?['sound']) ??
+                  (PrayerNames.fard.contains(p.name)
+                      ? prefs.sound
+                      : _notEzan(prefs.sound)),
+            ),
+          );
+        }
+        if (o?['pre'] as bool? ?? prefs.pre) {
+          final minutes = o?['preMinutes'] as int? ?? prefs.preMinutes;
+          final at = p.time.subtract(Duration(minutes: minutes));
+          if (at.isAfter(now)) {
+            out.add(
+              PlannedNotification(
+                id: id + 1,
+                prayer: p,
+                at: shift(at),
+                minutesBefore: minutes,
+                sound: _notEzan(
+                  _sound(o?['soundPre'] ?? o?['sound']) ?? prefs.sound,
+                ),
+              ),
+            );
+          }
+        }
+      }
+    }
+    out.sort((a, b) => a.at.compareTo(b.at));
+    return out.length > limit ? out.sublist(0, limit) : out;
+  }
 
   Future<void> init() async {
     if (_initialized) return;
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosInit = DarwinInitializationSettings();
-    // Windows requires explicit AUMID (App User Model ID) and lowercase GUID without braces.
-    const windowsInit = WindowsInitializationSettings(
-      appName: 'Prayly',
-      appUserModelId: 'com.prayly.app',
-      guid: '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
-    );
-    try {
-      await _plugin.initialize(
-        InitializationSettings(
-          android: androidInit,
-          iOS: iosInit,
-          windows: windowsInit,
+    await _plugin.initialize(
+      const InitializationSettings(
+        android: AndroidInitializationSettings('ic_stat_mosque'),
+        iOS: DarwinInitializationSettings(),
+        macOS: DarwinInitializationSettings(),
+        linux: LinuxInitializationSettings(defaultActionName: 'Prayly'),
+        windows: WindowsInitializationSettings(
+          appName: 'Prayly',
+          appUserModelId: 'com.prayly.app',
+          guid: '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
         ),
-      );
-      // Android 13+ (API 33) requires runtime POST_NOTIFICATIONS permission.
-      if (Platform.isAndroid) {
-        try {
-          await _plugin
-              .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin
-              >()
-              ?.requestNotificationsPermission();
-        } catch (_) {
-          // ignore; permission request failure shouldn't crash
-        }
-      }
-      _initialized = true;
-      // Ensure sound assets are available as files for platforms that require file URIs.
-      await _prepareAssetSounds();
+      ),
+    );
+    if (!_tzReady) {
+      tzdata.initializeTimeZones();
+      // Alarms are absolute instants, so UTC is always a correct local zone.
+      tz.setLocalLocation(tz.UTC);
+      _tzReady = true;
+    }
+    _initialized = true;
+  }
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+
+  Future<void> requestPermission() async {
+    try {
+      await init();
+      await _android?.requestNotificationsPermission();
     } catch (e) {
-      // If Windows init fails, mark initialized to avoid repeated crashes and skip scheduling.
-      if (Platform.isWindows) {
-        _initialized = true;
-      } else {
-        rethrow;
-      }
+      debugPrint('Notification permission request failed: $e');
     }
   }
 
-  Future<void> scheduleNext(PrayerTime prayer) async {
-    await init();
-    if (prayer.time.isBefore(DateTime.now())) return;
-    if (Platform.isWindows && !_pluginInitializedSafely) return;
-    final android = _androidDetails();
-    final ios = _iosDetails();
-    final windows = const WindowsNotificationDetails();
-    // Timezone init
-    if (!_initializedTz) {
-      await _ensureTimezone();
-    }
-    final scheduled = tz.TZDateTime.from(prayer.time, tz.local);
-    // Lookup localized strings using platform locale so this service doesn't need BuildContext
-    final locale = WidgetsBinding.instance.platformDispatcher.locale;
-    final l10n = lookupAppLocalizations(locale);
-    final title = l10n.notificationTitleOnTime(prayer.name);
-    final body = l10n.notificationBodyOnTime(_fmt(prayer.time));
-    try {
-      await _plugin.zonedSchedule(
-        100,
-        title,
-        body,
-        scheduled,
-        NotificationDetails(android: android, iOS: ios, windows: windows),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } on PlatformException catch (e) {
-      // Fallback: if exact alarm not permitted, attempt inexact schedule via show() if time is near.
-      if (e.code == 'exact_alarms_not_permitted') {
-        final diff = scheduled.difference(DateTime.now());
-        if (diff.inMinutes <= 1 && diff.isNegative == false) {
-          await _plugin.show(
-            100,
-            l10n.notificationTitleOnTime(prayer.name),
-            l10n.notificationBodyOnTime(_fmt(prayer.time)),
-            NotificationDetails(android: android, iOS: ios, windows: windows),
-          );
-        }
-      }
-    } catch (_) {
-      // swallow other exceptions for robustness
-    }
-  }
-
-  Future<void> scheduleAt(
-    DateTime time, {
-    required String title,
-    required String body,
-    int id = 100,
-    PrayerNotificationSound? soundOverride,
-  }) async {
-    await init();
-    if (time.isBefore(DateTime.now())) return;
-    if (Platform.isWindows && !_pluginInitializedSafely) return;
-    if (!_initializedTz) await _ensureTimezone();
-    final prev = selectedSound;
-    if (soundOverride != null) selectedSound = soundOverride; // geçici
-    final android = _androidDetails();
-    final ios = _iosDetails();
-    final windows = const WindowsNotificationDetails();
-    final scheduled = tz.TZDateTime.from(time, tz.local);
-    try {
-      // Use provided title/body (already expected to be localized by caller).
-      final sendTitle = title;
-      final sendBody = body;
-      await _plugin.zonedSchedule(
-        id,
-        sendTitle,
-        sendBody,
-        scheduled,
-        NotificationDetails(android: android, iOS: ios, windows: windows),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } on PlatformException catch (e) {
-      if (e.code == 'exact_alarms_not_permitted') {
-        final diff = scheduled.difference(DateTime.now());
-        if (diff.inMinutes <= 1 && !diff.isNegative) {
-          await _plugin.show(
-            id,
-            title,
-            body,
-            NotificationDetails(android: android, iOS: ios, windows: windows),
-          );
-        }
-      } else {
-        rethrow;
-      }
-    } catch (_) {
-      // swallow other errors for robustness
-    } finally {
-      // restore previous selection
-      selectedSound = prev;
-    }
-  }
-
-  /// Günün tüm vakitleri için (varsa pre notification dahil) programlar.
-  /// Her namaz için benzersiz id: base + index. Pre için farklı base.
-  Future<void> scheduleAllDay(
-    DailyPrayerTimes day, {
-    bool onTime = true,
-    bool pre = false,
-    int preMinutes = 10,
-    Map<String, Map<String, dynamic>>? perPrayerOverrides,
-  }) async {
-    if (!onTime && !pre) return;
-    await init();
-    if (!_initializedTz) await _ensureTimezone();
-    // Önce iptal (sadece ilgili id aralığı). Kolaylık için hepsini iptal.
-    await cancelRange(1000, 1300); // güvenli geniş aralık
-    int index = 0;
-    for (final p in day.times) {
-      final scheduled = tz.TZDateTime.from(p.time, tz.local);
-      final locale = WidgetsBinding.instance.platformDispatcher.locale;
-      final l10n = lookupAppLocalizations(locale);
-      final override = perPrayerOverrides?[p.name];
-      final onTimeEnabled = override?['onTime'] as bool? ?? onTime;
-      final preEnabled = override?['pre'] as bool? ?? pre;
-      final preMinutesVal = override?['preMinutes'] as int? ?? preMinutes;
-      final soundOnTimeId =
-          (override?['soundOnTime'] as String?) ??
-          (override?['sound'] as String?);
-      final soundPreId =
-          (override?['soundPre'] as String?) ?? (override?['sound'] as String?);
-
-      if (onTimeEnabled && scheduled.isAfter(DateTime.now())) {
-        try {
-          final prev = selectedSound;
-          if (soundOnTimeId != null) {
-            final s = PrayerNotificationSound.values.firstWhere(
-              (e) => e.id == soundOnTimeId,
-              orElse: () => prev,
-            );
-            selectedSound = s;
-          }
-          await _plugin.zonedSchedule(
-            1000 + index,
-            l10n.notificationTitleOnTime(p.name),
-            l10n.notificationBodyOnTime(_fmt(p.time)),
-            scheduled,
-            NotificationDetails(
-              android: _androidDetails(),
-              iOS: _iosDetails(),
-              windows: const WindowsNotificationDetails(),
-            ),
-            androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-          );
-          selectedSound = prev;
-        } on PlatformException catch (e) {
-          if (e.code == 'exact_alarms_not_permitted') {
-            final diff = scheduled.difference(DateTime.now());
-            if (diff.inMinutes <= 1 && diff.isNegative == false) {
-              final prev = selectedSound;
-              if (soundOnTimeId != null) {
-                final s = PrayerNotificationSound.values.firstWhere(
-                  (e) => e.id == soundOnTimeId,
-                  orElse: () => prev,
-                );
-                selectedSound = s;
-              }
-              await _plugin.show(
-                1000 + index,
-                l10n.notificationTitleOnTime(p.name),
-                l10n.notificationBodyOnTime(_fmt(p.time)),
-                NotificationDetails(
-                  android: _androidDetails(),
-                  iOS: _iosDetails(),
-                  windows: const WindowsNotificationDetails(),
-                ),
-              );
-              selectedSound = prev;
-            }
-          }
-        } catch (_) {}
-      }
-      if (preEnabled) {
-        final preTime = p.time.subtract(Duration(minutes: preMinutesVal));
-        if (preTime.isAfter(DateTime.now())) {
-          final preScheduled = tz.TZDateTime.from(preTime, tz.local);
-          try {
-            final prev = selectedSound;
-            if (soundPreId != null) {
-              final s = PrayerNotificationSound.values.firstWhere(
-                (e) => e.id == soundPreId,
-                orElse: () => prev,
-              );
-              selectedSound = s;
-            }
-            await _plugin.zonedSchedule(
-              1200 + index,
-              l10n.notificationTitlePre(p.name),
-              l10n.notificationBodyPre(preMinutesVal),
-              preScheduled,
-              NotificationDetails(
-                android: _androidDetails(),
-                iOS: _iosDetails(),
-                windows: const WindowsNotificationDetails(),
-              ),
-              androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-            );
-            selectedSound = prev;
-          } on PlatformException catch (e) {
-            if (e.code == 'exact_alarms_not_permitted') {
-              final diff = preScheduled.difference(DateTime.now());
-              if (diff.inMinutes <= 1 && diff.isNegative == false) {
-                final prev = selectedSound;
-                if (soundPreId != null) {
-                  final s = PrayerNotificationSound.values.firstWhere(
-                    (e) => e.id == soundPreId,
-                    orElse: () => prev,
-                  );
-                  selectedSound = s;
-                }
-                await _plugin.show(
-                  1200 + index,
-                  l10n.notificationTitlePre(p.name),
-                  l10n.notificationBodyPre(preMinutesVal),
-                  NotificationDetails(
-                    android: _androidDetails(),
-                    iOS: _iosDetails(),
-                    windows: const WindowsNotificationDetails(),
-                  ),
-                );
-                selectedSound = prev;
-              }
-            }
-          } catch (_) {}
-        }
-      }
-      index++;
-    }
-  }
-
-  Future<void> cancelRange(int start, int end) async {
-    for (int i = start; i <= end; i++) {
-      await _plugin.cancel(i);
-    }
-  }
-
-  AndroidNotificationDetails _androidDetails() {
-    final rawName = selectedSound.androidRawName;
-    final systemUri = selectedSound.systemSoundUri;
-
-    AndroidNotificationSound? notificationSound;
-
-    if (rawName != null) {
-      // Prefer raw resource (if developer added to android/app/src/main/res/raw)
-      notificationSound = RawResourceAndroidNotificationSound(rawName);
-    } else if (_assetSoundFiles.containsKey(selectedSound)) {
-      // Use copied asset file as a file:// URI for platforms that accept it
-      final path = _assetSoundFiles[selectedSound]!;
+  /// Replaces every pending prayer alarm with a fresh plan for [days].
+  Future<void> sync(
+    List<DailyPrayerTimes> days,
+    NotificationPrefs prefs,
+    AppLocalizations l10n,
+  ) {
+    if (kIsWeb) return Future.value();
+    final generation = ++_generation;
+    return _queue = _queue.then((_) async {
+      if (generation != _generation) return; // superseded while waiting
       try {
-        notificationSound = UriAndroidNotificationSound(path);
-      } catch (_) {
-        // Fallback to null -> default system sound
-        notificationSound = null;
+        await _apply(days, prefs, l10n, generation);
+      } catch (e) {
+        debugPrint('Scheduling notifications failed: $e');
       }
-    } else if (systemUri != null) {
-      // System sound
-      notificationSound = systemUri;
-    }
-    // else null for default system sound
-
-    return AndroidNotificationDetails(
-      'prayer_times_${selectedSound.id}',
-      'Prayer Times',
-      channelDescription: 'Prayer time alerts',
-      importance: Importance.high,
-      priority: Priority.high,
-      sound: notificationSound,
-      playSound: true,
-    );
+    });
   }
 
-  // Map of sound enum -> temp file path (file:// URI string or absolute path)
-  final Map<PrayerNotificationSound, String> _assetSoundFiles = {};
-
-  Future<void> _prepareAssetSounds() async {
-    // Copy known asset files to temporary directory so native plugins can access them.
-    try {
-      final tempDir = await io.Directory.systemTemp.createTemp(
-        'prayly_sounds_',
+  Future<void> _apply(
+    List<DailyPrayerTimes> days,
+    NotificationPrefs prefs,
+    AppLocalizations l10n,
+    int generation,
+  ) async {
+    await init();
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      // 100 is the single alarm that older versions used.
+      if (p.id == 100 || (p.id >= _firstId && p.id <= _lastId)) {
+        await _plugin.cancel(p.id);
+      }
+    }
+    final exact = await _android?.canScheduleExactNotifications() ?? true;
+    // iOS keeps only the 64 soonest local notifications.
+    final planned = plan(
+      days,
+      prefs,
+      DateTime.now(),
+      limit: defaultTargetPlatform == TargetPlatform.iOS ? 60 : 120,
+    );
+    for (final n in planned) {
+      if (generation != _generation) return;
+      final name = localizedPrayer(l10n, n.prayer.name);
+      final before = n.minutesBefore;
+      await _plugin.zonedSchedule(
+        n.id,
+        before == null
+            ? l10n.notificationTitleOnTime(name)
+            : l10n.notificationTitlePre(name),
+        before == null
+            ? l10n.notificationBodyOnTime(n.prayer.clock)
+            : l10n.notificationBodyPre(before),
+        tz.TZDateTime.from(n.at, tz.UTC),
+        _details(n.sound),
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
       );
-      for (final s in PrayerNotificationSound.values) {
-        final assetName = _assetFileNameFor(s);
-        if (assetName == null) continue;
-        try {
-          final byteData = await rootBundle.load('assets/sounds/$assetName');
-          final file = io.File('${tempDir.path}/$assetName');
-          await file.writeAsBytes(byteData.buffer.asUint8List());
-          // On Windows/Linux the plugin expects absolute file path; on Android a file:// URI may be accepted.
-          _assetSoundFiles[s] = file.path;
-        } catch (_) {
-          // ignore missing asset
-        }
-      }
-    } catch (_) {}
-  }
-
-  String? _assetFileNameFor(PrayerNotificationSound s) {
-    switch (s) {
-      case PrayerNotificationSound.softBell:
-        return '0.4_second_soft_8-bi-#2-1757184395518.wav';
-      case PrayerNotificationSound.softBellAlt:
-        return '0.4_second_soft_8-bi-#3-1757184395483.wav';
-      case PrayerNotificationSound.shortAdhan:
-        return '1_second_warm_8-bit_-1757184359004.wav';
-      case PrayerNotificationSound.natureBell:
-        return '0.5_second_cheerful_-#2-1757184376408.wav';
-      case PrayerNotificationSound.gentleChime:
-        return '0.6_second_airy_8-bi-#3-1757184382045.wav';
-      case PrayerNotificationSound.qanun:
-        return '0.5_second_qanun_str-#2-1757184432228.wav';
-      case PrayerNotificationSound.single8:
-        return '0.5_second_single_8--#3-1757184394621.wav';
-      case PrayerNotificationSound.twoNoteA:
-        return '0.7_second_two-note_-#1-1757184381080.wav';
-      case PrayerNotificationSound.twoNoteB:
-        return '0.7_second_two-note_-#2-1757184380970.wav';
-      case PrayerNotificationSound.softMix:
-        return '1_second_soft_mix_of-#3-1757184417575.wav';
-      case PrayerNotificationSound.warm8bitAlt:
-        return '1_second_warm_8-bit_-#2-1757184359010.wav';
-      case PrayerNotificationSound.clearSound:
-        return '4_second_clear_sound-#3-1757184424196.wav';
-      default:
-        return null;
     }
   }
 
-  DarwinNotificationDetails _iosDetails() {
-    final file = selectedSound.iosFileName;
-    return DarwinNotificationDetails(
-      sound: file,
-      presentSound: true,
-      presentAlert: true,
+  NotificationDetails _details(PrayerNotificationSound sound) {
+    final raw = sound.androidRawName;
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        'prayer_times_${sound.id}',
+        'Prayer Times',
+        channelDescription: 'Prayer time alerts',
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
+        sound: raw != null
+            ? RawResourceAndroidNotificationSound(raw)
+            : sound.systemSoundUri,
+      ),
+      iOS: DarwinNotificationDetails(sound: sound.iosFileName),
+      windows: const WindowsNotificationDetails(),
     );
   }
-
-  void setSound(PrayerNotificationSound sound) {
-    selectedSound = sound;
-  }
-
-  Future<void> cancelAll() async {
-    await _plugin.cancelAll();
-  }
-
-  bool get _pluginInitializedSafely =>
-      _initialized; // future hook if platform-specific disable needed
-
-  static bool _initializedTz = false;
-  Future<void> _ensureTimezone() async {
-    if (_initializedTz) return;
-    tzdata.initializeTimeZones();
-    try {
-      // Attempt to derive local timezone; fallback to UTC if not found.
-      final localName =
-          DateTime.now().timeZoneName; // e.g. "GMT+3" or abbreviation
-      // Simple heuristic: if tz has location, set; else default to UTC.
-      if (tz.timeZoneDatabase.locations.containsKey(localName)) {
-        tz.setLocalLocation(tz.getLocation(localName));
-      } else {
-        tz.setLocalLocation(tz.getLocation('UTC'));
-      }
-    } catch (_) {
-      tz.setLocalLocation(tz.getLocation('UTC'));
-    }
-    _initializedTz = true;
-  }
-
-  String _fmt(DateTime dt) =>
-      '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
 }

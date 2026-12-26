@@ -1,53 +1,17 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../domain/entities/daily_prayer_times.dart';
-import '../../domain/entities/prayer_time.dart';
+import '../../domain/entities/prayer_place.dart';
 
 class PrayerTimesCacheService {
-  static const _key = 'daily_prayer_times_v1';
+  static const _placeKey = 'prayer_place_v2';
   static const _methodKey = 'prayer_calc_method';
-  static const _cityKey = 'prayer_last_city';
-  static const _countryKey = 'prayer_last_country';
+  static const _legacyCityKey = 'prayer_last_city';
   static const _notifOnTimeKey = 'notif_on_time_enabled';
   static const _notifPreKey = 'notif_pre_enabled';
   static const _notifPreMinutesKey = 'notif_pre_minutes';
   static const _notifPerPrayerKey = 'notif_per_prayer_v1';
   static const _notifPausedKey = 'notif_paused_flag';
   static const _notifSoundKey = 'notif_sound_choice_v1';
-
-  Future<void> save(DailyPrayerTimes data, int method) async {
-    final prefs = await SharedPreferences.getInstance();
-    final payload = {
-      'date': data.date.toIso8601String(),
-      'method': method,
-      'times': [
-        for (final t in data.times)
-          {'name': t.name, 'time': t.time.toIso8601String()},
-      ],
-    };
-    await prefs.setString(_key, jsonEncode(payload));
-  }
-
-  Future<DailyPrayerTimes?> load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_key);
-    if (raw == null) return null;
-    try {
-      final map = jsonDecode(raw) as Map<String, dynamic>;
-      final date = DateTime.parse(map['date'] as String);
-      final times = (map['times'] as List)
-          .map(
-            (e) => PrayerTime(
-              e['name'] as String,
-              DateTime.parse(e['time'] as String),
-            ),
-          )
-          .toList();
-      return DailyPrayerTimes(date: date, times: times);
-    } catch (_) {
-      return null;
-    }
-  }
 
   Future<void> saveMethod(int method) async {
     final prefs = await SharedPreferences.getInstance();
@@ -59,24 +23,32 @@ class PrayerTimesCacheService {
     return prefs.getInt(_methodKey);
   }
 
-  Future<void> saveCity(String city, String country) async {
+  Future<void> savePlace(PrayerPlace place) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_cityKey, city);
-    await prefs.setString(_countryKey, country);
+    await prefs.setString(_placeKey, jsonEncode(place.toJson()));
   }
 
-  Future<void> clearCity() async {
+  Future<PrayerPlace?> loadPlace() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_cityKey);
-    await prefs.remove(_countryKey);
+    final raw = prefs.getString(_placeKey);
+    if (raw != null) {
+      try {
+        return PrayerPlace.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      } catch (_) {}
+    }
+    // Installs older than the place model kept onboarding coordinates only.
+    final lat = prefs.getDouble('onboarding_location_lat_v1');
+    final lon = prefs.getDouble('onboarding_location_lng_v1');
+    if (prefs.getString(_legacyCityKey) == null && lat != null && lon != null) {
+      return PrayerPlace(lat: lat, lon: lon, isGps: true);
+    }
+    return null;
   }
 
-  Future<(String city, String country)?> loadCity() async {
+  /// City saved by an older version, which had no coordinates attached.
+  Future<String?> loadLegacyCity() async {
     final prefs = await SharedPreferences.getInstance();
-    final c = prefs.getString(_cityKey);
-    final country = prefs.getString(_countryKey);
-    if (c == null || country == null) return null;
-    return (c, country);
+    return prefs.getString(_legacyCityKey);
   }
 
   Future<void> saveNotificationSettings({

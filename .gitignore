@@ -51,3 +51,6 @@ analyze_out.txt
 temp_*.txt
 *.tmp
 
+
+# Address of your own companion server
+companion.env.json

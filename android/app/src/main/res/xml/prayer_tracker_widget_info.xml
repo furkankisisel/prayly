@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="110dp"
-    android:minHeight="90dp"
-    android:updatePeriodMillis="3600000"
-    android:initialLayout="@layout/widget_prayer_tracker_small"
-    android:previewImage="@mipmap/ic_launcher"
-    android:resizeMode="horizontal|vertical"
-    android:widgetCategory="home_screen"
+    android:minWidth="250dp"
+    android:minHeight="140dp"
     android:minResizeWidth="110dp"
-    android:minResizeHeight="90dp">
-</appwidget-provider>
+    android:minResizeHeight="40dp"
+    android:updatePeriodMillis="21600000"
+    android:initialLayout="@layout/widget_scene"
+    android:previewImage="@drawable/preview_prayer_tracker"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

@@ -1,393 +1,116 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-import 'package:geolocator/geolocator.dart';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
+import 'package:geocoding/geocoding.dart' as geo;
+import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../domain/entities/daily_prayer_times.dart';
-import '../../domain/entities/prayer_time.dart';
-import '../../domain/entities/islamic_holidays.dart';
-import '../../domain/repositories/prayer_times_repository.dart';
-import '../../data/services/prayer_times_cache.dart';
+
+import '../../../../gen_l10n/app_localizations.dart';
+import '../../../../shared/l10n_ext.dart';
 import '../../data/services/notification_service.dart';
-import '../../data/repositories/aladhan_prayer_times_repository.dart';
+import '../../data/services/place_suggestions_service.dart';
+import '../../data/services/prayer_times_cache.dart';
+import '../../domain/entities/daily_prayer_times.dart';
+import '../../domain/entities/prayer_place.dart';
+import '../../domain/entities/prayer_time.dart';
+import '../../domain/islamic_calendar.dart';
+import '../../domain/prayer_calculator.dart';
 
-class PrayerTimesState {
-  final bool loading;
-  final DailyPrayerTimes? data;
-  final String? error;
-  final Duration? countdown; // kalan süre
-  final PrayerTime? next;
-  PrayerTimesState({
-    required this.loading,
-    required this.data,
-    required this.error,
-    required this.countdown,
-    required this.next,
-  });
+enum LocationProblem { serviceOff, denied, deniedForever, failed }
 
-  factory PrayerTimesState.initial() => PrayerTimesState(
-    loading: true,
-    data: null,
-    error: null,
-    countdown: null,
-    next: null,
-  );
-
-  PrayerTimesState copyWith({
-    bool? loading,
-    DailyPrayerTimes? data,
-    String? error,
-    Duration? countdown,
-    PrayerTime? next,
-  }) => PrayerTimesState(
-    loading: loading ?? this.loading,
-    data: data ?? this.data,
-    error: error,
-    countdown: countdown ?? this.countdown,
-    next: next ?? this.next,
-  );
-}
-
+/// Owns the selected place and everything derived from it: today's times, the
+/// running countdown, alarms, home-screen widgets and the watch.
+///
+/// Listeners are notified when something visible changes (prayer rollover, a
+/// new minute, a setting). Per-second countdown ticks go through [remaining].
 class PrayerTimesController extends ChangeNotifier {
-  final PrayerTimesRepository repository;
+  PrayerTimesController({
+    PrayerTimesCacheService? cache,
+    PrayerNotificationService? notifications,
+    this.calculator = const PrayerCalculator(),
+    DateTime Function()? clock,
+  }) : cache = cache ?? PrayerTimesCacheService(),
+       notifications = notifications ?? PrayerNotificationService(),
+       _now = clock ?? DateTime.now;
+
+  static const _alarmDays = 10;
+
+  /// Widgets and the watch keep working this long without opening the app.
+  static const _publishedDays = 30;
+
   final PrayerTimesCacheService cache;
   final PrayerNotificationService notifications;
-  int method;
-  double? _lat;
-  double? _lon;
-  String? currentCity;
-  String currentCountry = 'Turkey';
-  PrayerTimesController(
-    this.repository, {
-    required this.cache,
-    required this.notifications,
-    this.method = 13,
-  });
+  final PrayerCalculator calculator;
+  final DateTime Function() _now;
 
-  bool notifyOnTime = true;
-  bool notifyPre = false;
-  int notifyPreMinutes = 10; // minutes before
-  bool notificationsPaused = false; // kadın özel modu vb. için
-  bool inPrayerMode = false; // Namazdayım modu
-  PrayerNotificationSound currentSound = PrayerNotificationSound.system;
-  final int inPrayerDelayMinutes =
-      5; // inPrayerMode açıkken yakın bildirimleri ertele
-  // Per prayer overrides: { prayerName : { 'onTime': bool, 'pre': bool, 'preMinutes': int } }
-  Map<String, Map<String, dynamic>> perPrayerNotif = {};
+  PrayerPlace _place = PrayerPlace.istanbul;
+  PrayerPlace get place => _place;
 
-  PrayerTimesState _state = PrayerTimesState.initial();
-  PrayerTimesState get state => _state;
-  Timer? _ticker;
+  CalcMethod _method = CalcMethod.diyanet;
+  CalcMethod get method => _method;
 
-  Future<void> load(double lat, double lon) async {
-    _lat = lat;
-    _lon = lon;
-    _set(_state.copyWith(loading: true, error: null));
-    try {
-      final data = await repository.getTodayPrayerTimes(lat: lat, lon: lon);
-      _set(_state.copyWith(loading: false, data: data));
-      unawaited(cache.save(data, method));
-      unawaited(_loadNotificationSettingsIfNeeded());
-      _startTicker();
-      _scheduleNotificationIfNeeded();
-      _scheduleAllDayIfPossible();
-    } catch (e) {
-      _set(_state.copyWith(loading: false, error: e.toString()));
-    }
-  }
+  DailyPrayerTimes? _today;
+  DailyPrayerTimes? _tomorrow;
 
-  Future<void> loadByCity(String city, {String country = 'Turkey'}) async {
-    _lat = null;
-    _lon = null; // city mode
-    currentCity = city;
-    currentCountry = country;
-    _set(_state.copyWith(loading: true, error: null));
-    try {
-      final dynamic repo = repository;
-      final data = await repo.getTodayPrayerTimesByCity(
-        city: city,
-        country: country,
-      );
-      _set(_state.copyWith(loading: false, data: data));
-      unawaited(cache.save(data, method));
-      unawaited(cache.saveCity(city, country));
-      unawaited(_loadNotificationSettingsIfNeeded());
-      _startTicker();
-      _scheduleNotificationIfNeeded();
-      _scheduleAllDayIfPossible();
-    } catch (e) {
-      _set(_state.copyWith(loading: false, error: e.toString()));
-    }
-  }
+  DailyPrayerTimes get today => _today ??= _day(todayDate);
+  DailyPrayerTimes get tomorrow => _tomorrow ??= _day(
+    DateTime(todayDate.year, todayDate.month, todayDate.day + 1),
+  );
+  DateTime get todayDate => calculator.dateAt(_place, _now());
 
-  Future<void> loadAutomaticLocation() async {
-    currentCity = null; // switch to GPS mode
-    currentCountry = 'Turkey';
-    unawaited(cache.clearCity());
-    // Konum izinlerini kontrol et
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-    }
-    if (permission == LocationPermission.denied ||
-        permission == LocationPermission.deniedForever) {
-      _set(_state.copyWith(error: 'Konum izni reddedildi'));
-      return;
-    }
-    try {
-      final pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-      await load(pos.latitude, pos.longitude);
-    } catch (e) {
-      _set(_state.copyWith(error: 'Konum alınamadı: $e'));
-    }
-  }
+  PrayerTime get next => today.nextAfter(_now()) ?? tomorrow.times.first;
 
-  Future<void> loadLastCityIfAny() async {
-    final last = await cache.loadCity();
-    if (last != null) {
-      await loadByCity(last.$1, country: last.$2);
-    }
-  }
-
-  void _startTicker() {
-    _ticker?.cancel();
-    _tick();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-  }
-
-  void _tick() {
-    final data = _state.data;
-    if (data == null) return;
-    final now = DateTime.now();
-    var next = data.nextAfter(now);
-    if (next == null) {
-      // Isha'dan sonra: yarının vakitlerini yükle ve oradan devam et.
-      final tomorrow = DateTime(
-        now.year,
-        now.month,
-        now.day,
-      ).add(const Duration(days: 1));
-      if (_lat != null && _lon != null) {
-        repository
-            .getPrayerTimesForDate(lat: _lat!, lon: _lon!, date: tomorrow)
-            .then((tomorrowData) {
-              _set(_state.copyWith(data: tomorrowData));
-              final n2 = tomorrowData.nextAfter(DateTime.now());
-              if (n2 != null) {
-                _set(
-                  _state.copyWith(
-                    next: n2,
-                    countdown: n2.time.difference(DateTime.now()),
-                  ),
-                );
-              }
-            });
-      } else if (currentCity != null &&
-          repository is AladhanPrayerTimesRepository) {
-        (repository as AladhanPrayerTimesRepository)
-            .getPrayerTimesForDateByCity(
-              city: currentCity!,
-              country: currentCountry,
-              date: tomorrow,
-            )
-            .then((tomorrowData) {
-              _set(_state.copyWith(data: tomorrowData));
-              final n2 = tomorrowData.nextAfter(DateTime.now());
-              if (n2 != null) {
-                _set(
-                  _state.copyWith(
-                    next: n2,
-                    countdown: n2.time.difference(DateTime.now()),
-                  ),
-                );
-              }
-            });
-      }
-      // Bu sırada countdown '—:—' olmasın diye bir placeholder koymuyoruz; UI next null ise bekleyebilir.
-      return;
-    }
-    final prevNext = _state.next;
-    _set(_state.copyWith(next: next, countdown: next.time.difference(now)));
-    _persistWidgetSnapshot();
-    if (prevNext == null || prevNext.name != next.name) {
-      _scheduleNotificationIfNeeded();
-    }
-  }
-
-  void _scheduleAllDayIfPossible() {
-    final data = _state.data;
-    if (data == null) return;
-    // Tüm gün vakitleri programla (kullanıcının ayarlarını kullan)
-    notifications.scheduleAllDay(
-      data,
-      onTime: notifyOnTime,
-      pre: notifyPre,
-      preMinutes: notifyPreMinutes,
+  /// The next of the five daily prayers (skipping imsak and sunrise).
+  PrayerTime get nextFard {
+    final now = _now();
+    return [...today.times, ...tomorrow.times].firstWhere(
+      (t) => PrayerNames.fard.contains(t.name) && t.time.isAfter(now),
     );
   }
 
-  String formatTime(DateTime dt) => DateFormat('HH:mm').format(dt);
-  String formatCountdown(Duration? d) {
-    if (d == null) return '--:--:--';
-    final h = d.inHours;
-    final m = d.inMinutes.remainder(60);
-    final s = d.inSeconds.remainder(60);
-    return [
-      if (h > 0) h.toString().padLeft(2, '0'),
-      m.toString().padLeft(2, '0'),
-      s.toString().padLeft(2, '0'),
-    ].join(':');
-  }
-
-  /// Bugünkü kandil gününü döndürür
-  String? getTodaysKandil() {
-    return IslamicHolidays.getTodaysKandil();
-  }
-
-  /// Şu anda kerahat vakti mi kontrol eder
-  bool isKerahatTime() {
-    final data = _state.data;
-    if (data == null) return false;
-
-    final now = DateTime.now();
-    final prayerTimes = data.times.map((t) => t.time).toList();
-    return KerahatVakitleri.isKerahatTime(now, prayerTimes);
-  }
-
-  /// Kerahat vakti açıklaması
-  String getKerahatReason() {
-    final data = _state.data;
-    if (data == null) return '';
-
-    final now = DateTime.now();
-    final prayerTimes = data.times.map((t) => t.time).toList();
-    return KerahatVakitleri.getKerahatReason(now, prayerTimes);
-  }
-
-  /// Kandil günü mü kontrol eder
-  bool isKandilDay() {
-    return IslamicHolidays.isSpecialDay();
-  }
-
-  @override
-  void dispose() {
-    _ticker?.cancel();
-    super.dispose();
-  }
-
-  void _set(PrayerTimesState s) {
-    _state = s;
-    notifyListeners();
-  }
-
-  Future<void> _persistWidgetSnapshot() async {
-    final next = _state.next;
-    final countdown = _state.countdown;
-    if (next == null || countdown == null) return;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('widget_next_prayer_name', next.name);
-      await prefs.setString(
-        'widget_next_prayer_time',
-        next.time.toIso8601String(),
-      );
-      await prefs.setInt('widget_next_prayer_countdown', countdown.inSeconds);
-      final data = _state.data;
-      if (data != null) {
-        final listStr = data.times
-            .map((t) => '${t.name}|${DateFormat('HH:mm').format(t.time)}')
-            .join(';');
-        await prefs.setString('widget_prayer_times_list', listStr);
-        for (final t in data.times) {
-          await prefs.setString(
-            'widget_time_${t.name}',
-            DateFormat('HH:mm').format(t.time),
-          );
-        }
-      }
-      // trigger native widget refresh
-      const ch = MethodChannel('home_widgets');
-      await ch.invokeMethod('refreshPrayerTimes');
-    } catch (_) {}
-  }
-
-  Future<void> loadFromCacheIfAvailable() async {
-    final cached = await cache.load();
-    if (cached != null && DateTime.now().difference(cached.date).inDays == 0) {
-      _set(_state.copyWith(loading: false, data: cached));
-      _startTicker();
+  /// The prayer period we are inside of right now.
+  PrayerTime get current {
+    final now = _now();
+    for (final t in today.times.reversed) {
+      if (!t.time.isAfter(now)) return t;
     }
+    // Before dawn it is still last night's Isha period.
+    return _day(
+      DateTime(todayDate.year, todayDate.month, todayDate.day - 1),
+    ).times.last;
   }
 
-  void _scheduleNotificationIfNeeded() {
-    final next = _state.next;
-    if (next == null) return;
-    if (notificationsPaused) return; // paused state => scheduling disabled
-    final override = perPrayerNotif[next.name];
-    final onTimeEnabled = override?['onTime'] as bool? ?? notifyOnTime;
-    final preEnabled = override?['pre'] as bool? ?? notifyPre;
-    final preMinutesVal = override?['preMinutes'] as int? ?? notifyPreMinutes;
-    // Determine per-prayer sound overrides
-    final soundOnTimeId =
-        (override?['soundOnTime'] as String?) ??
-        (override?['sound'] as String?);
-    final soundPreId =
-        (override?['soundPre'] as String?) ?? (override?['sound'] as String?);
-    final soundOnTimeOverride = soundOnTimeId != null
-        ? PrayerNotificationSound.values.firstWhere(
-            (e) => e.id == soundOnTimeId,
-            orElse: () => currentSound,
-          )
-        : null;
-    final soundPreOverride = soundPreId != null
-        ? PrayerNotificationSound.values.firstWhere(
-            (e) => e.id == soundPreId,
-            orElse: () => currentSound,
-          )
-        : null;
-    if (onTimeEnabled) {
-      unawaited(
-        notifications.scheduleAt(
-          _maybeDelay(next.time),
-          title: 'Vakit: ${next.name}',
-          body: 'Saat ${formatTime(next.time)}',
-          soundOverride: soundOnTimeOverride,
-        ),
-      );
-    }
-    if (preEnabled) {
-      final preTime = next.time.subtract(Duration(minutes: preMinutesVal));
-      if (preTime.isAfter(DateTime.now())) {
-        unawaited(
-          notifications.scheduleAt(
-            _maybeDelay(preTime),
-            title: 'Yaklaşıyor: ${next.name}',
-            body: '$preMinutesVal dk kaldı',
-            soundOverride: soundPreOverride,
-          ),
-        );
-      }
-    }
-  }
+  final ValueNotifier<Duration> remaining = ValueNotifier(Duration.zero);
 
-  Future<void> changeMethod(int newMethod) async {
-    if (method == newMethod) return;
-    method = newMethod;
-    await cache.saveMethod(newMethod);
-    if (currentCity != null) {
-      await loadByCity(currentCity!, country: currentCountry);
-    } else if (_lat != null && _lon != null) {
-      await load(_lat!, _lon!);
-    }
-  }
+  bool locating = false;
+  LocationProblem? locationProblem;
 
-  Future<void> _loadNotificationSettingsIfNeeded() async {
-    // Only load once
-    if (_loadedNotifSettings) return;
-    _loadedNotifSettings = true;
+  AppLocalizations _l10n = lookupAppLocalizations(const Locale('tr'));
+
+  // Notification preferences --------------------------------------------------
+  bool notifyOnTime = true;
+  bool notifyPre = false;
+  int notifyPreMinutes = 10;
+  bool notificationsPaused = false;
+  bool inPrayerMode = false;
+  PrayerNotificationSound currentSound = PrayerNotificationSound.system;
+  final int inPrayerDelayMinutes = 5;
+  Map<String, Map<String, dynamic>> perPrayerNotif = {};
+
+  Timer? _ticker;
+  String _lastTickKey = '';
+  bool _disposed = false;
+
+  DailyPrayerTimes _day(DateTime d) =>
+      calculator.forDate(_place, d, method: _method);
+
+  DailyPrayerTimes dayFor(DateTime d) => _day(d);
+
+  Future<void> start() async {
     final settings = await cache.loadNotificationSettings();
     notifyOnTime = settings.$1;
     notifyPre = settings.$2;
@@ -395,74 +118,302 @@ class PrayerTimesController extends ChangeNotifier {
     perPrayerNotif = await cache.loadPerPrayerNotificationSettings();
     notificationsPaused = await cache.loadPaused();
     final soundId = await cache.loadSound();
-    if (soundId != null) {
-      final found = PrayerNotificationSound.values.firstWhere(
-        (e) => e.id == soundId,
-        orElse: () => PrayerNotificationSound.system,
-      );
-      currentSound = found;
-      notifications.setSound(found);
+    currentSound = PrayerNotificationSound.values.firstWhere(
+      (e) => e.id == soundId,
+      orElse: () => PrayerNotificationSound.system,
+    );
+    _method = CalcMethod.fromId(
+      await cache.loadMethod() ?? CalcMethod.diyanet.id,
+    );
+
+    final saved = await cache.loadPlace();
+    if (saved != null) _place = saved;
+    inPrayerMode = await _isSilenced();
+    _recalculate();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    await notifications.requestPermission();
+
+    if (saved == null) {
+      final legacy = await cache.loadLegacyCity();
+      if (legacy != null) {
+        await _restoreLegacyCity(legacy);
+      } else {
+        await useDeviceLocation();
+      }
+    } else if (saved.isGps) {
+      // Show saved times at once, then follow the user if they travelled.
+      unawaited(useDeviceLocation(silent: true));
     }
   }
 
-  bool _loadedNotifSettings = false;
+  Future<void> _restoreLegacyCity(String city) async {
+    try {
+      final hits = await PlaceSuggestionsService.instance.fetch(city);
+      if (hits.isNotEmpty) await selectPlace(hits.first);
+    } catch (_) {
+      // Offline: İstanbul stays visible and we retry on the next launch.
+    }
+  }
+
+  void setLocale(Locale locale) {
+    if (_l10n.localeName == locale.languageCode) return;
+    _l10n = lookupAppLocalizations(Locale(locale.languageCode));
+    _publish();
+  }
+
+  Future<void> selectPlace(PrayerPlace place) async {
+    _place = place;
+    locationProblem = null;
+    await cache.savePlace(place);
+    _recalculate();
+  }
+
+  /// Switches to GPS. With [silent] failures keep the last known place quietly.
+  Future<bool> useDeviceLocation({bool silent = false}) async {
+    if (!silent) {
+      locating = true;
+      locationProblem = null;
+      notifyListeners();
+    }
+    LocationProblem? problem;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        problem = LocationProblem.serviceOff;
+      } else {
+        var perm = await Geolocator.checkPermission();
+        if (perm == LocationPermission.denied && !silent) {
+          perm = await Geolocator.requestPermission();
+        }
+        if (perm == LocationPermission.deniedForever) {
+          problem = LocationProblem.deniedForever;
+        } else if (perm == LocationPermission.denied) {
+          problem = LocationProblem.denied;
+        } else {
+          final pos = await _position();
+          await _adoptPosition(pos.latitude, pos.longitude);
+        }
+      }
+    } catch (e) {
+      debugPrint('Location failed: $e');
+      problem = LocationProblem.failed;
+    }
+    if (_disposed) return false;
+    locating = false;
+    if (!silent) locationProblem = problem;
+    notifyListeners();
+    return problem == null;
+  }
+
+  /// Wi-Fi and cell towers answer fast; GPS is the fallback where there are
+  /// none, for example on a phone without mobile data.
+  Future<Position> _position() async {
+    try {
+      return await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 8),
+        ),
+      );
+    } on TimeoutException {
+      return await Geolocator.getLastKnownPosition() ??
+          await Geolocator.getCurrentPosition(
+            locationSettings: const LocationSettings(
+              timeLimit: Duration(seconds: 20),
+            ),
+          );
+    }
+  }
+
+  Future<void> _adoptPosition(double lat, double lon) async {
+    final moved = _place.distanceMeters(lat, lon);
+    final stay = _place.isGps && moved < 2000 && _place.city != null;
+    var place = PrayerPlace(
+      lat: lat,
+      lon: lon,
+      isGps: true,
+      city: stay ? _place.city : null,
+      country: stay ? _place.country : null,
+    );
+    if (!stay) {
+      try {
+        await geo.setLocaleIdentifier(_l10n.localeName);
+        final marks = await geo.placemarkFromCoordinates(lat, lon);
+        if (marks.isNotEmpty) {
+          final m = marks.first;
+          String? pick(List<String?> xs) =>
+              xs.where((x) => x != null && x.isNotEmpty).firstOrNull;
+          place = place.copyWith(
+            city: pick([m.subAdministrativeArea, m.locality, m.administrativeArea]),
+            country: pick([m.administrativeArea, m.country]),
+          );
+        }
+      } catch (_) {
+        // A missing label is fine; the UI falls back to "current location".
+      }
+    }
+    if (_disposed) return;
+    await selectPlace(place);
+  }
+
+  Future<void> changeMethod(CalcMethod m) async {
+    if (_method == m) return;
+    _method = m;
+    await cache.saveMethod(m.id);
+    _recalculate();
+  }
+
+  void _recalculate() {
+    if (_disposed) return;
+    _today = null;
+    _tomorrow = null;
+    _lastTickKey = '';
+    _tick();
+    _publish();
+  }
+
+  void _tick() {
+    if (_disposed) return;
+    if (_today != null && _today!.date != todayDate) {
+      // Midnight rollover: slide the schedule window forward.
+      _today = null;
+      _tomorrow = null;
+      _publish();
+    }
+    final now = _now();
+    final n = next;
+    remaining.value = n.time.difference(now);
+    final key = '${n.name}|${n.time}|${now.hour}:${now.minute}';
+    if (key != _lastTickKey) {
+      _lastTickKey = key;
+      notifyListeners();
+    }
+  }
+
+  /// Pushes the schedule to everything that outlives the app process.
+  void _publish() {
+    final days = calculator.forDays(
+      _place,
+      todayDate,
+      _publishedDays,
+      method: _method,
+    );
+    unawaited(
+      notifications.sync(
+        days.take(_alarmDays).toList(),
+        NotificationPrefs(
+          paused: notificationsPaused,
+          onTime: notifyOnTime,
+          pre: notifyPre,
+          preMinutes: notifyPreMinutes,
+          sound: currentSound,
+          perPrayer: perPrayerNotif,
+          delaySoon: inPrayerMode
+              ? Duration(minutes: inPrayerDelayMinutes)
+              : null,
+        ),
+        _l10n,
+      ),
+    );
+    unawaited(_publishToWidgets(days));
+  }
+
+  Future<void> _publishToWidgets(List<DailyPrayerTimes> days) async {
+    try {
+      final dayFmt = DateFormat('yyyy-MM-dd', 'en');
+      final payload = jsonEncode({
+        'city': _place.city ?? _l10n.currentLocation,
+        'lat': _place.lat,
+        'lon': _place.lon,
+        'qibla': _place.qiblaBearing,
+        'days': [
+          for (final d in days)
+            {
+              'd': dayFmt.format(d.date),
+              't': [
+                for (final t in d.times)
+                  {
+                    'n': t.name,
+                    'l': localizedPrayer(_l10n, t.name),
+                    'e': t.time.millisecondsSinceEpoch,
+                    'c': t.clock,
+                  },
+              ],
+            },
+        ],
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('widget_schedule_v2', payload);
+      await const MethodChannel(
+        'home_widgets',
+      ).invokeMethod<void>('refreshPrayerTimes');
+    } on MissingPluginException {
+      // Platforms without home-screen widgets.
+    } catch (e) {
+      debugPrint('Widget update failed: $e');
+    }
+  }
+
+  static String formatCountdown(Duration d) {
+    if (d.isNegative) d = Duration.zero;
+    String two(int v) => v.toString().padLeft(2, '0');
+    final m = two(d.inMinutes.remainder(60));
+    final s = two(d.inSeconds.remainder(60));
+    return d.inHours > 0 ? '${d.inHours}:$m:$s' : '$m:$s';
+  }
+
+  (KerahatKind, DateTime)? get kerahat => Kerahat.at(today, _now());
+
+  HolyNight? get holyNight => IslamicCalendar.nightOf(todayDate);
+
+  // Settings ------------------------------------------------------------------
 
   Future<void> updateNotificationSettings({
     bool? onTime,
     bool? pre,
     int? preMinutes,
-    bool? paused,
   }) async {
-    if (onTime != null) notifyOnTime = onTime;
-    if (pre != null) notifyPre = pre;
-    if (preMinutes != null) notifyPreMinutes = preMinutes;
-    if (paused != null) notificationsPaused = paused;
+    notifyOnTime = onTime ?? notifyOnTime;
+    notifyPre = pre ?? notifyPre;
+    notifyPreMinutes = preMinutes ?? notifyPreMinutes;
     await cache.saveNotificationSettings(
       onTime: notifyOnTime,
       pre: notifyPre,
       preMinutes: notifyPreMinutes,
     );
-    _scheduleNotificationIfNeeded();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
+    _settingsChanged();
   }
 
   Future<void> togglePauseNotifications() async {
     notificationsPaused = !notificationsPaused;
-    if (notificationsPaused) {
-      await notifications.cancelAll();
-    } else {
-      _scheduleNotificationIfNeeded();
-    }
     await cache.savePaused(notificationsPaused);
-    notifyListeners();
+    _settingsChanged();
   }
 
   void toggleInPrayerMode() {
     inPrayerMode = !inPrayerMode;
-    _applyRingerMode();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
+    unawaited(_applyRingerMode());
+    _settingsChanged();
   }
 
   static const _ringerChannel = MethodChannel('device_ringer');
+
+  /// The native side remembers what it silenced, so a killed app can never
+  /// leave the phone muted without showing it.
+  Future<bool> _isSilenced() async {
+    try {
+      return await _ringerChannel.invokeMethod<bool>('isSilenced') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _applyRingerMode() async {
     try {
-      if (inPrayerMode) {
-        try {
-          await _ringerChannel.invokeMethod('setMode', {'mode': 'silent'});
-        } on PlatformException catch (e) {
-          // If no permission to set silent directly, fall back to vibrate
-          if (e.code == 'NO_PERMISSION') {
-            await _ringerChannel.invokeMethod('setMode', {'mode': 'vibrate'});
-          }
-        }
-      } else {
-        // restore previous if stored (native side handles restore)
-        await _ringerChannel.invokeMethod('setMode', {'mode': 'restore'});
-      }
-    } catch (_) {
-      // ignore failures silently
+      await _ringerChannel.invokeMethod<void>(
+        inPrayerMode ? 'silence' : 'restore',
+      );
+    } catch (e) {
+      debugPrint('Ringer mode not changed: $e');
     }
   }
 
@@ -471,78 +422,58 @@ class PrayerTimesController extends ChangeNotifier {
     bool? onTime,
     bool? pre,
     int? preMinutes,
-    String? sound, // legacy combined override
+    String? sound,
     String? soundOnTime,
     String? soundPre,
-  }) async {
-    final current = perPrayerNotif[prayerName] ?? <String, dynamic>{};
-    if (onTime != null) current['onTime'] = onTime;
-    if (pre != null) current['pre'] = pre;
-    if (preMinutes != null) current['preMinutes'] = preMinutes;
-    // Sound handling (only set keys that are provided)
-    if (soundOnTime != null) {
-      current['soundOnTime'] = soundOnTime;
-    }
-    if (soundPre != null) {
-      current['soundPre'] = soundPre;
-    }
-    if (sound != null) {
-      current['sound'] = sound; // legacy
-    }
-    perPrayerNotif[prayerName] = current;
-    await cache.savePerPrayerNotificationSettings(perPrayerNotif);
-    _scheduleNotificationIfNeeded();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
-  }
+  }) => _editPerPrayer(prayerName, (m) {
+    if (onTime != null) m['onTime'] = onTime;
+    if (pre != null) m['pre'] = pre;
+    if (preMinutes != null) m['preMinutes'] = preMinutes;
+    if (sound != null) m['sound'] = sound;
+    if (soundOnTime != null) m['soundOnTime'] = soundOnTime;
+    if (soundPre != null) m['soundPre'] = soundPre;
+  });
 
-  DateTime _maybeDelay(DateTime original) {
-    if (!inPrayerMode) return original;
-    final now = DateTime.now();
-    if (original.isBefore(now)) return original;
-    final diff = original.difference(now);
-    if (diff.inMinutes <= 30) {
-      return original.add(Duration(minutes: inPrayerDelayMinutes));
+  Future<void> clearPerPrayerOverrides(String prayerName) =>
+      _editPerPrayer(prayerName, (m) => m.clear());
+
+  Future<void> clearPerPrayerSoundOnTime(String prayerName) =>
+      _editPerPrayer(prayerName, (m) => m.remove('soundOnTime'));
+
+  Future<void> clearPerPrayerSoundPre(String prayerName) =>
+      _editPerPrayer(prayerName, (m) => m.remove('soundPre'));
+
+  Future<void> _editPerPrayer(
+    String prayerName,
+    void Function(Map<String, dynamic>) edit,
+  ) async {
+    final m = {...?perPrayerNotif[prayerName]};
+    edit(m);
+    if (m.isEmpty) {
+      perPrayerNotif.remove(prayerName);
+    } else {
+      perPrayerNotif[prayerName] = m;
     }
-    return original;
+    await cache.savePerPrayerNotificationSettings(perPrayerNotif);
+    _settingsChanged();
   }
 
   Future<void> changeSound(PrayerNotificationSound sound) async {
     currentSound = sound;
-    notifications.setSound(sound);
     await cache.saveSound(sound.id);
-    // Günün geri kalanı için yeniden zamanla
-    _scheduleAllDayIfPossible();
+    _settingsChanged();
+  }
+
+  void _settingsChanged() {
+    _publish();
     notifyListeners();
   }
 
-  /// Belirtilen namaz için tüm özelleştirmeleri kaldırır (global ayarlara döner)
-  Future<void> clearPerPrayerOverrides(String prayerName) async {
-    perPrayerNotif.remove(prayerName);
-    await cache.savePerPrayerNotificationSettings(perPrayerNotif);
-    _scheduleNotificationIfNeeded();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
-  }
-
-  // Clear specific sound overrides
-  Future<void> clearPerPrayerSoundOnTime(String prayerName) async {
-    final current = perPrayerNotif[prayerName];
-    if (current == null) return;
-    current.remove('soundOnTime');
-    await cache.savePerPrayerNotificationSettings(perPrayerNotif);
-    _scheduleNotificationIfNeeded();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
-  }
-
-  Future<void> clearPerPrayerSoundPre(String prayerName) async {
-    final current = perPrayerNotif[prayerName];
-    if (current == null) return;
-    current.remove('soundPre');
-    await cache.savePerPrayerNotificationSettings(perPrayerNotif);
-    _scheduleNotificationIfNeeded();
-    _scheduleAllDayIfPossible();
-    notifyListeners();
+  @override
+  void dispose() {
+    _disposed = true;
+    _ticker?.cancel();
+    remaining.dispose();
+    super.dispose();
   }
 }

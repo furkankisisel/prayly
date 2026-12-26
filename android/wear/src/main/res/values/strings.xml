@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Prayly</string>
+    <string name="qibla">Kıble</string>
+    <string name="tile_label">Namaz vakitleri</string>
+    <string name="tile_description">Sonraki vakit, geri sayım ve kıble</string>
+    <string name="complication_label">Sonraki vakit</string>
+    <string name="open_phone">Vakitleri almak için telefonda Prayly’yi aç</string>
+    <string name="until">%1$s vaktine</string>
+    <string name="facing">Kıbleye dönüksün</string>
+    <string name="turn_right">%1$d° sağa</string>
+    <string name="turn_left">%1$d° sola</string>
+    <string name="hold_flat">Saati düz tut</string>
+    <string name="calibrate">Bileğinle 8 çiz</string>
+    <string name="no_compass">Bu saatte pusula yok. Kıble kuzeyden %1$d°</string>
+    <string name="north">K</string>
+    <string name="hours">sa</string>
+    <string name="left">kaldı</string>
+    <string name="minutes">dk</string>
+</resources>

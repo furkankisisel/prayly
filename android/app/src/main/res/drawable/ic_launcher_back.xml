@@ -1,0 +1,8 @@
+<!-- Made by scripts/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="54" android:viewportHeight="54">
+    <path android:fillColor="#131C4B" android:pathData="M0,0h54v12h-54zM0,12h34v1h-34zM35,12h19v4h-19zM0,13h20v5h-20zM21,13h14v13h-14zM20,14h1v12h-1zM35,16h2v10h-2zM38,16h16v6h-16zM37,17h1v9h-1zM0,18h16v8h-16zM17,18h3v8h-3zM16,19h1v7h-1zM38,22h3v4h-3zM42,22h12v4h-12zM41,23h1v3h-1zM2,26h2v1h-2zM6,26h2v1h-2zM10,26h2v1h-2zM14,26h2v1h-2zM18,26h2v1h-2zM22,26h2v1h-2zM26,26h2v1h-2zM30,26h2v1h-2zM34,26h2v1h-2zM38,26h2v1h-2zM42,26h2v1h-2zM46,26h2v1h-2zM50,26h2v1h-2z" />
+    <path android:fillColor="#FFC24A" android:pathData="M34,12h1v1h-1zM20,13h1v1h-1zM37,16h1v1h-1zM16,18h1v1h-1zM41,22h1v1h-1z" />
+    <path android:fillColor="#2A3A82" android:pathData="M0,26h2v28h-2zM4,26h2v28h-2zM8,26h2v28h-2zM12,26h2v28h-2zM16,26h2v28h-2zM20,26h2v28h-2zM24,26h2v28h-2zM28,26h2v28h-2zM32,26h2v28h-2zM36,26h2v28h-2zM40,26h2v28h-2zM44,26h2v28h-2zM48,26h2v28h-2zM52,26h2v28h-2zM2,27h2v27h-2zM6,27h2v27h-2zM10,27h2v27h-2zM14,27h2v27h-2zM18,27h2v27h-2zM22,27h2v27h-2zM26,27h2v27h-2zM30,27h2v27h-2zM34,27h2v27h-2zM38,27h2v27h-2zM42,27h2v27h-2zM46,27h2v27h-2zM50,27h2v27h-2z" />
+</vector>

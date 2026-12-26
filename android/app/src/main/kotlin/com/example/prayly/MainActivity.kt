@@ -1,167 +1,146 @@
 package com.example.prayly
 
+import android.app.Activity
+import android.content.Intent
+import android.hardware.GeomagneticField
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import android.media.AudioManager
-import android.content.Context
-import android.app.NotificationManager
-import android.content.Intent
-import android.provider.Settings
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
-import android.app.AlarmManager
-import android.app.PendingIntent
-import android.os.SystemClock
 
 class MainActivity : FlutterActivity() {
-	private val CHANNEL = "device_ringer"
-	private var previousMode: Int? = null
-	private var previousInterruptionFilter: Int? = null
+    private var backupResult: MethodChannel.Result? = null
+    private var backupText: String? = null
 
-	override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
-		super.configureFlutterEngine(flutterEngine)
+    /** Saving and opening a backup go through the system's own file picker. */
+    private fun pickBackup(intent: Intent, code: Int, result: MethodChannel.Result) {
+        backupResult?.success(null)
+        backupResult = result
+        intent.addCategory(Intent.CATEGORY_OPENABLE)
+        try {
+            startActivityForResult(intent, code)
+        } catch (e: Exception) {
+            backupResult = null
+            throw e
+        }
+    }
 
-		// Schedule periodic widget refresh (every 15 minutes)
-		setupWidgetRefreshAlarm()
+    @Deprecated("FlutterActivity has no activity result launcher")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != SAVE_BACKUP && requestCode != OPEN_BACKUP) {
+            @Suppress("DEPRECATION")
+            super.onActivityResult(requestCode, resultCode, data)
+            return
+        }
+        val result = backupResult ?: return
+        backupResult = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            result.success(null)
+            return
+        }
+        try {
+            if (requestCode == SAVE_BACKUP) {
+                contentResolver.openOutputStream(uri, "wt")!!.use {
+                    it.write(backupText!!.toByteArray())
+                }
+                result.success(true)
+            } else {
+                val text = contentResolver.openInputStream(uri)!!.use { it.readBytes() }
+                result.success(String(text))
+            }
+        } catch (e: Exception) {
+            result.error("FAIL", e.message, null)
+        }
+        backupText = null
+    }
 
-		// Channel for home screen widgets refresh
-		MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "home_widgets").setMethodCallHandler { call, result ->
-			when (call.method) {
-				"refreshPrayerTimes" -> {
-					refreshPrayerTimesWidgets()
-					result.success(null)
-				}
-				"refreshPrayerTracker" -> {
-					refreshPrayerTrackerWidgets()
-					result.success(null)
-				}
-				else -> result.notImplemented()
-			}
-		}
-		MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
-			val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-			val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-			when (call.method) {
-				"setMode" -> {
-					val mode = call.argument<String>("mode")
-					try {
-						if (mode == "silent" && !nm.isNotificationPolicyAccessGranted) {
-							// Request policy access; send intent so user can grant (cannot auto-grant)
-							val intent = Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
-							intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-							startActivity(intent)
-							result.error("NO_PERMISSION", "Notification policy access not granted", null)
-							return@setMethodCallHandler
-						}
-						if (previousMode == null) {
-							previousMode = audio.ringerMode
-						}
-						when (mode) {
-							"normal" -> {
-								audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
-								if (nm.isNotificationPolicyAccessGranted && previousInterruptionFilter != null) {
-									nm.setInterruptionFilter(previousInterruptionFilter!!)
-									previousInterruptionFilter = null
-								} else if (nm.isNotificationPolicyAccessGranted) {
-									nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
-								}
-								result.success(null)
-							}
-							"vibrate" -> {
-								audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE
-								if (nm.isNotificationPolicyAccessGranted && previousInterruptionFilter != null) {
-									nm.setInterruptionFilter(previousInterruptionFilter!!)
-									previousInterruptionFilter = null
-								} else if (nm.isNotificationPolicyAccessGranted) {
-									nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
-								}
-								result.success(null)
-							}
-							"silent" -> {
-								audio.ringerMode = AudioManager.RINGER_MODE_SILENT
-								if (nm.isNotificationPolicyAccessGranted) {
-									if (previousInterruptionFilter == null) {
-										previousInterruptionFilter = nm.currentInterruptionFilter
-									}
-									nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_NONE)
-								}
-								result.success(null)
-							}
-							"restore" -> {
-								previousMode?.let { audio.ringerMode = it }
-								previousMode = null
-								if (nm.isNotificationPolicyAccessGranted && previousInterruptionFilter != null) {
-									nm.setInterruptionFilter(previousInterruptionFilter!!)
-									previousInterruptionFilter = null
-								} else if (nm.isNotificationPolicyAccessGranted) {
-									nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
-								}
-								result.success(null)
-							}
-							else -> {
-								result.error("BAD_MODE", "Unknown mode $mode", null)
-							}
-						}
-					} catch (e: Exception) {
-						result.error("FAIL", e.message, null)
-					}
-				}
-				"getMode" -> {
-					val current = when (audio.ringerMode) {
-						AudioManager.RINGER_MODE_VIBRATE -> "vibrate"
-						AudioManager.RINGER_MODE_SILENT -> "silent"
-						else -> "normal"
-					}
-					result.success(current)
-				}
-				else -> result.notImplemented()
-			}
-		}
-	}
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        val ringer = Ringer(applicationContext)
 
-	private fun refreshPrayerTimesWidgets() {
-		val mgr = AppWidgetManager.getInstance(this)
-		val ids = mgr.getAppWidgetIds(ComponentName(this, PrayerTimesWidget::class.java))
-		if (ids.isNotEmpty()) {
-			PrayerTimesWidget().onUpdate(this, mgr, ids)
-		}
-	}
+        fun channel(name: String, handler: (MethodCall, MethodChannel.Result) -> Unit) =
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, name).setMethodCallHandler { call, result ->
+                try {
+                    handler(call, result)
+                } catch (e: Exception) {
+                    result.error("FAIL", e.message, null)
+                }
+            }
 
-	private fun refreshPrayerTrackerWidgets() {
-		val mgr = AppWidgetManager.getInstance(this)
-		val ids = mgr.getAppWidgetIds(ComponentName(this, PrayerTrackerWidget::class.java))
-		if (ids.isNotEmpty()) {
-			PrayerTrackerWidget().onUpdate(this, mgr, ids)
-		}
-	}
-}
+        channel("home_widgets") { call, result ->
+            when (call.method) {
+                "refreshPrayerTimes" -> {
+                    PraylyWidget.refreshAll(this)
+                    WearSync.push(this)
+                    result.success(null)
+                }
+                "refreshPrayerTracker" -> {
+                    PraylyWidget.refreshAll(this)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
 
-private const val WIDGET_REFRESH_REQUEST_CODE = 9911
+        channel("wear") { call, result ->
+            when (call.method) {
+                "status" -> WearSync.status(this) { result.success(it) }
+                "sync" -> {
+                    WearSync.push(this, force = true)
+                    WearSync.status(this) { result.success(it) }
+                }
+                else -> result.notImplemented()
+            }
+        }
 
-fun MainActivity.setupWidgetRefreshAlarm() {
-	val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-	val intent = Intent(this, WidgetRefreshReceiver::class.java)
-	val pi = PendingIntent.getBroadcast(
-		this,
-		WIDGET_REFRESH_REQUEST_CODE,
-		intent,
-		PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-	)
-	// 15 dakikalık periyot - inexact repeating
-	val interval = 15 * 60 * 1000L
-	alarmManager.setInexactRepeating(
-		AlarmManager.ELAPSED_REALTIME_WAKEUP,
-		SystemClock.elapsedRealtime() + interval,
-		interval,
-		pi
-	)
-		// Additional minute-level alarm for countdown widget freshness
-		val minuteIntent = Intent(this, PrayerWidgetRefreshReceiver::class.java).apply {
-			putExtra("minute_tick", true)
-		}
-		val minutePending = PendingIntent.getBroadcast(this, 1002, minuteIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-		val now = System.currentTimeMillis()
-		val nextMinute = now + (60_000L - (now % 60_000L))
-		alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, nextMinute, 60_000L, minutePending)
+        channel("backup") { call, result ->
+            when (call.method) {
+                "save" -> {
+                    backupText = call.argument("text")
+                    val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .setType("application/json")
+                        .putExtra(Intent.EXTRA_TITLE, call.argument<String>("name"))
+                    pickBackup(intent, SAVE_BACKUP, result)
+                }
+                // Some file apps do not know the JSON type, so every file is offered.
+                "open" -> pickBackup(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), OPEN_BACKUP, result)
+                "restart" -> {
+                    val start = packageManager.getLaunchIntentForPackage(packageName)!!
+                    startActivity(Intent.makeRestartActivityTask(start.component))
+                    Runtime.getRuntime().exit(0)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        // Degrees between magnetic and true north at a place.
+        channel("geomagnetic") { call, result ->
+            if (call.method == "declination") {
+                val field = GeomagneticField(
+                    call.argument<Double>("lat")!!.toFloat(),
+                    call.argument<Double>("lon")!!.toFloat(),
+                    0f,
+                    System.currentTimeMillis(),
+                )
+                result.success(field.declination.toDouble())
+            } else {
+                result.notImplemented()
+            }
+        }
+
+        channel("device_ringer") { call, result ->
+            when (call.method) {
+                "silence" -> { ringer.silence(); result.success(null) }
+                "restore" -> { ringer.restore(); result.success(null) }
+                "isSilenced" -> result.success(ringer.isSilenced)
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private companion object {
+        const val SAVE_BACKUP = 7101
+        const val OPEN_BACKUP = 7102
+    }
 }

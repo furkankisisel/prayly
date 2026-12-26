@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_open_app">Open Prayly for times</string>
+    <string name="widget_name_times">Prayer times</string>
+    <string name="widget_name_row">Times (one row)</string>
+    <string name="widget_name_countdown">Next prayer</string>
+    <string name="widget_name_tracker">Tap to mark</string>
+    <string name="widget_name_tracker_row">Tap to mark (one row)</string>
+    <string name="widget_prayed">Prayed</string>
+    <string name="widget_together">Together</string>
+    <string name="widget_late">Made up</string>
+</resources>

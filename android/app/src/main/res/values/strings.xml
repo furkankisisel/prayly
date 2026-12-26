@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prayly</string>
+    <string name="widget_open_app">Vakitler için Prayly’yi aç</string>
+    <string name="widget_name_times">Vakitler</string>
+    <string name="widget_name_row">Vakitler (tek satır)</string>
+    <string name="widget_name_countdown">Sonraki vakit</string>
+    <string name="widget_name_tracker">Dokunarak işaretle</string>
+    <string name="widget_name_tracker_row">Dokunarak işaretle (tek satır)</string>
+    <string name="widget_prayed">Kıldım</string>
+    <string name="widget_together">Cemaat</string>
+    <string name="widget_late">Kaza</string>
+</resources>

@@ -1,7 +1,7 @@
 import 'prayer_time.dart';
 
 class DailyPrayerTimes {
-  final DateTime date; // day start (midnight local)
+  final DateTime date; // calendar day at the place
   final List<PrayerTime> times; // ordered chronologically
   DailyPrayerTimes({required this.date, required this.times});
 
@@ -10,5 +10,12 @@ class DailyPrayerTimes {
       if (t.time.isAfter(now)) return t;
     }
     return null; // none left (day finished)
+  }
+
+  PrayerTime? byName(String name) {
+    for (final t in times) {
+      if (t.name == name) return t;
+    }
+    return null;
   }
 }

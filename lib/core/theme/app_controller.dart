@@ -1,5 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../shared/sky/scene_colors.dart';
+import 'app_palette.dart';
 
 /// Tema modları
 enum AppThemeMode { light, dark, amoled, system }
@@ -52,10 +58,15 @@ class AppController extends ChangeNotifier {
   static const String _themePrefsKey = 'theme_mode_v1';
   static const String _languagePrefsKey = 'app_language_v1';
 
+  static const String _palettePrefsKey = 'theme_palette_v1';
+
   AppThemeMode _themeMode = AppThemeMode.system;
   AppLanguage _language = AppLanguage.turkish;
 
+  AppPalette _palette = AppPalette.kandil;
+
   AppThemeMode get themeMode => _themeMode;
+  AppPalette get palette => _palette;
   AppLanguage get language => _language;
   Locale get locale => _language.locale;
 
@@ -75,6 +86,10 @@ class AppController extends ChangeNotifier {
         controller._themeMode = AppThemeMode.values[themeIdx];
       }
 
+      controller._palette =
+          AppPalette.values.asNameMap()[prefs.getString(_palettePrefsKey)] ??
+          AppPalette.kandil;
+
       // Dil yükle
       final langIdx = prefs.getInt(_languagePrefsKey);
       if (langIdx != null &&
@@ -93,6 +108,26 @@ class AppController extends ChangeNotifier {
     _themeMode = mode;
     _persistThemeMode();
     notifyListeners();
+  }
+
+  Future<void> setPalette(AppPalette palette) async {
+    if (_palette == palette) return;
+    _palette = palette;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_palettePrefsKey, palette.name);
+      // The widgets draw the same scene without Flutter.
+      await prefs.setString(
+        'widget_scene_v1',
+        jsonEncode(SceneColors.export(palette)),
+      );
+      await const MethodChannel(
+        'home_widgets',
+      ).invokeMethod<void>('refreshPrayerTracker');
+    } catch (_) {
+      // No widgets here, or no storage: the colours still apply in the app.
+    }
   }
 
   void setLanguage(AppLanguage language) {
@@ -135,27 +170,4 @@ class AppController extends ChangeNotifier {
 
   /// AMOLED tema mı?
   bool get isAmoled => _themeMode == AppThemeMode.amoled;
-
-  void toggleLightDark() {
-    if (_themeMode == AppThemeMode.light) {
-      setThemeMode(AppThemeMode.dark);
-    } else {
-      setThemeMode(AppThemeMode.light);
-    }
-  }
-}
-
-class AppControllerProvider extends InheritedNotifier<AppController> {
-  const AppControllerProvider({
-    super.key,
-    required AppController controller,
-    required Widget child,
-  }) : super(notifier: controller, child: child);
-
-  static AppController of(BuildContext context) {
-    final provider = context
-        .dependOnInheritedWidgetOfExactType<AppControllerProvider>();
-    assert(provider != null, 'AppControllerProvider not found in context');
-    return provider!.notifier!;
-  }
 }

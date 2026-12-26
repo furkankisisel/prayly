@@ -9,77 +9,16 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get navigationPrayerTimes => 'المواقيت';
-
-  @override
-  String get searchHintCityCountry => 'Şehir, Ülke';
-
-  @override
   String get navigationTracker => 'المتابعة';
 
   @override
   String get navigationQibla => 'القبلة';
 
   @override
-  String get navigationLevel => 'المستوى';
-
-  @override
-  String get navigationProfile => 'الملف الشخصي';
-
-  @override
-  String get screenTitlePrayerTimes => 'مواقيت الصلاة';
-
-  @override
-  String get screenTitlePrayerTracker => 'متابعة الصلاة';
-
-  @override
-  String get screenTitleQiblaCompass => 'بوصلة القبلة';
-
-  @override
-  String get screenTitleLevel => 'مستواي';
-
-  @override
-  String get screenTitleProfile => 'الملف الشخصي';
-
-  @override
-  String get screenTitleNotificationSettings => 'إعدادات الإشعارات';
-
-  @override
-  String get screenTitleSplash => 'Prayly';
-
-  @override
-  String get prayerTimesRemainingTime => 'الوقت المتبقي';
-
-  @override
-  String get prayerTimesLocation => 'الموقع';
-
-  @override
-  String get prayerTimesAutomatic => 'تلقائي';
-
-  @override
-  String get prayerTimesHide => 'إخفاء';
-
-  @override
-  String get prayerTimesCity => 'المدينة';
-
-  @override
   String get prayerTimesLoading => 'جاري التحميل';
 
   @override
   String get prayerTimesNoResults => 'لم يتم العثور على نتائج';
-
-  @override
-  String prayerTimesError(String error) {
-    return 'خطأ: $error';
-  }
-
-  @override
-  String prayerTimesLocationText(String city, String country) {
-    return 'الموقع: $city، $country';
-  }
-
-  @override
-  String get prayerTimesLocationGPS => 'الموقع: GPS الجهاز';
 
   @override
   String get prayerFajr => 'الفجر';
@@ -103,56 +42,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prayerIsha => 'العشاء';
 
   @override
-  String get trackerSelectDate => 'اختر التاريخ';
-
-  @override
-  String get trackerCancel => 'إلغاء';
-
-  @override
-  String get trackerSelect => 'اختر';
-
-  @override
   String get trackerToday => 'اليوم';
-
-  @override
-  String get trackerYesterday => 'أمس';
-
-  @override
-  String get trackerHint => 'اضغط على الصلاة لمتابعتها بالتفصيل';
-
-  @override
-  String trackerCompleted(int completed, int total) {
-    return '$completed / $total مكتملة';
-  }
-
-  @override
-  String get trackerDialogHint => 'اضغط على الصلاة للمتابعة التفصيلية';
-
-  @override
-  String trackerPrayerName(String prayerName) {
-    return 'صلاة $prayerName';
-  }
-
-  @override
-  String get trackerSelectStatus => 'اختر الحالة:';
-
-  @override
-  String get trackerWhere => 'أين صليت؟';
-
-  @override
-  String get trackerLocationAtHome => 'بالمنزل';
-
-  @override
-  String get trackerLocationAtMosque => 'في المسجد';
-
-  @override
-  String get locationAtHome => 'بالمنزل';
-
-  @override
-  String get locationAtMosque => 'في المسجد';
-
-  @override
-  String get statusNotPrayed => 'لم يصل';
 
   @override
   String get statusMakeup => 'قضاء';
@@ -164,115 +54,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusCongregation => 'جماعة';
 
   @override
-  String get qiblaPermissionRequired => 'مطلوب إذن الموقع لحساب اتجاه القبلة';
-
-  @override
-  String get qiblaServiceDisabled =>
-      'خدمة الموقع معطلة. يرجى تفعيل خدمة GPS/الموقع';
-
-  @override
-  String qiblaLocationError(String error) {
-    return 'لا يمكن الحصول على الموقع: $error';
-  }
-
-  @override
-  String get qiblaPermissionDenied =>
-      'تم رفض إذن الموقع. يرجى منح الإذن من الإعدادات';
-
-  @override
-  String get qiblaPermissionPermanentlyDenied =>
-      'تم رفض إذن الموقع نهائياً. يرجى منح الإذن من الإعدادات';
-
-  @override
-  String qiblaPermissionError(String error) {
-    return 'خطأ في الحصول على الإذن: $error';
-  }
-
-  @override
-  String get qiblaGrantPermission => 'منح الإذن';
-
-  @override
-  String get qiblaOpenSettings => 'فتح الإعدادات';
-
-  @override
   String get qiblaRefresh => 'تحديث';
-
-  @override
-  String get qiblaDeviceDirection => 'اتجاه الجهاز';
-
-  @override
-  String get qiblaNorth => 'شمال';
-
-  @override
-  String get qiblaSouth => 'جنوب';
-
-  @override
-  String get qiblaEast => 'شرق';
-
-  @override
-  String get qiblaWest => 'غرب';
-
-  @override
-  String get qiblaPermissionPrompt => 'الرجاء منح إذن الموقع';
-
-  @override
-  String get qiblaDirectionReading => 'قراءة الاتجاه';
-
-  @override
-  String get qiblaWaitingLocation => 'انتظار الموقع...';
-
-  @override
-  String get qiblaCompassSensorUnavailable => 'مستشعر البوصلة غير متاح';
-
-  @override
-  String get qiblaPullToRefresh => 'اسحب للتحديث';
-
-  @override
-  String get qiblaDirectionWaiting => 'انتظار...';
-
-  @override
-  String get qiblaAligned => 'متجه';
-
-  @override
-  String get qiblaTurnRight => 'استدر يمينًا';
-
-  @override
-  String get qiblaTurnLeft => 'استدر يسارًا';
-
-  @override
-  String get weekdayMonday => 'الاثنين';
-
-  @override
-  String get weekdayTuesday => 'الثلاثاء';
-
-  @override
-  String get weekdayWednesday => 'الأربعاء';
-
-  @override
-  String get weekdayThursday => 'الخميس';
-
-  @override
-  String get weekdayFriday => 'الجمعة';
-
-  @override
-  String get weekdaySaturday => 'السبت';
-
-  @override
-  String get weekdaySunday => 'الأحد';
-
-  @override
-  String profileXpToNextLevel(int level, int xp) {
-    return 'المستوى $level — $xp XP إلى المستوى التالي';
-  }
-
-  @override
-  String get profileUser => 'المستخدم';
-
-  @override
-  String get profileChangeAvatar => 'اضغط لتغيير صورة الملف الشخصي';
-
-  @override
-  String get profileThemeSettings => 'إعدادات المظهر';
 
   @override
   String get profileThemeLight => 'فاتح';
@@ -290,467 +72,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileNotifications => 'الإشعارات';
 
   @override
-  String get profileNotificationSettings => 'إعدادات الإشعارات';
-
-  @override
-  String get profileClose => 'إغلاق';
-
-  @override
-  String get profileSelectFromGallery => 'اختر من المعرض';
-
-  @override
-  String profileImageError(String error) {
-    return 'خطأ في اختيار الصورة: $error';
-  }
-
-  @override
-  String get profileSave => 'حفظ';
-
-  @override
-  String get gamificationProfile => 'الملف الشخصي';
-
-  @override
-  String get gamificationCards => 'البطاقات';
-
-  @override
-  String get gamificationStatistics => 'الإحصائيات';
-
-  @override
-  String get statisticsTitle => 'الإحصائيات';
-
-  @override
-  String get statisticsTabWeekly => 'أسبوعي';
-
-  @override
-  String get statisticsTabMonthly => 'شهري';
-
-  @override
-  String get statisticsTabYearly => 'سنوي';
-
-  @override
-  String get statisticsSquares => 'مربعات';
-
-  @override
-  String get statisticsSummary => 'ملخص';
-
-  @override
-  String get statisticsOverall => 'التوزيع العام';
-
-  @override
-  String get statisticsMiniLabelDone => 'مكتمل';
-
-  @override
-  String get statisticsMiniLabelCongregation => 'جماعة';
-
-  @override
-  String get statisticsMiniLabelMakeup => 'قضاء';
-
-  @override
-  String get statisticsMiniLabelNotPrayed => 'لم يصل';
-
-  @override
-  String get statisticsLast7Days => 'آخر 7 أيام';
-
-  @override
-  String get statisticsLast30Days => 'آخر 30 يومًا';
-
-  @override
-  String get statisticsLast365Days => 'آخر 365 يومًا';
-
-  @override
-  String get gamificationErrorLoading => 'مشكلة في تحميل الملف الشخصي';
-
-  @override
-  String get gamificationPleaseRestart => 'يرجى إعادة تشغيل التطبيق.';
-
-  @override
-  String get activeStreaks => 'سلاسل نشطة';
-
-  @override
-  String get daysUnit => 'أيام';
-
-  @override
-  String cardsCollection(Object count) {
-    return 'مجموعة البطاقات ($count)';
-  }
-
-  @override
-  String get cardsDistribution => 'توزيع البطاقات';
-
-  @override
-  String get categoryDaily => 'صلوات يومية';
-
-  @override
-  String get categoryFriday => 'صلوات الجمعة';
-
-  @override
-  String get categoryKandil => 'ليالي كانديل';
-
-  @override
-  String get categoryEid => 'عطلات العيد';
-
-  @override
-  String get categoryMosque => 'استكشاف المسجد';
-
-  @override
-  String get categoryMilestone => 'المعالم';
-
-  @override
-  String get cardHomePrayerStreak => 'Home Prayer Streak';
-
-  @override
-  String get cardHomePrayerTotal => 'Home Prayer Total';
-
-  @override
-  String get cardQadaPrayerTotal => 'Makeup Prayer Total';
-
-  @override
-  String get cardCongregationStreak => 'Congregation Streak';
-
-  @override
-  String get cardCongregationTotal => 'Congregation Total';
-
-  @override
-  String get cardMosqueCongregationStreak => 'Mosque Congregation Streak';
-
-  @override
-  String get cardMosqueCongregationTotal => 'Mosque Congregation Total';
-
-  @override
-  String get cardFridayStreak => 'Friday Prayer Streak';
-
-  @override
-  String get cardFridayTotal => 'Friday Prayer Total';
-
-  @override
-  String get cardKandilStreak => 'Holy Night Streak';
-
-  @override
-  String get cardKandilTotal => 'Holy Night Total';
-
-  @override
-  String get cardEidStreak => 'Eid Prayer Streak';
-
-  @override
-  String get cardEidTotal => 'Eid Prayer Total';
-
-  @override
-  String get cardMosqueDiscovery => 'Mosque Explorer';
-
-  @override
-  String get cardMosqueRegular => 'Mosque Regular';
-
-  @override
-  String get cardFirstPrayer => 'First Step';
-
-  @override
-  String get cardHundredPrayers => 'Hundred Prayers';
-
-  @override
-  String get cardFiveHundredPrayers => 'Five Hundred Prayers';
-
-  @override
-  String get cardThousandPrayers => 'Thousand Prayers';
-
-  @override
-  String get cardDescHomePrayerStreak => 'Consecutive home prayers';
-
-  @override
-  String get cardDescHomePrayerTotal => 'Total home prayers performed';
-
-  @override
-  String get cardDescQadaPrayerTotal => 'Total makeup prayers';
-
-  @override
-  String get cardDescCongregationStreak => 'Consecutive congregation prayers';
-
-  @override
-  String get cardDescCongregationTotal => 'Total congregation prayers';
-
-  @override
-  String get cardDescMosqueCongregationStreak =>
-      'Consecutive mosque congregation prayers';
-
-  @override
-  String get cardDescMosqueCongregationTotal =>
-      'Total mosque congregation prayers';
-
-  @override
-  String get cardDescFridayStreak => 'Consecutive Friday prayers';
-
-  @override
-  String get cardDescFridayTotal => 'Total Friday prayers';
-
-  @override
-  String get cardDescKandilStreak => 'Consecutive holy night prayers';
-
-  @override
-  String get cardDescKandilTotal => 'Total holy night prayers';
-
-  @override
-  String get cardDescEidStreak => 'Consecutive Eid prayers';
-
-  @override
-  String get cardDescEidTotal => 'Total Eid prayers';
-
-  @override
-  String get cardDescMosqueDiscovery => 'Different mosques discovered';
-
-  @override
-  String get cardDescMosqueRegular => 'Consecutive prayers at same mosque';
-
-  @override
-  String get cardDescFirstPrayer => 'First prayer milestone';
-
-  @override
-  String get cardDescHundredPrayers => '100 prayers milestone (total)';
-
-  @override
-  String get cardDescFiveHundredPrayers => '500 prayers milestone (total)';
-
-  @override
-  String get cardDescThousandPrayers => '1000 prayers milestone';
-
-  @override
-  String get cardCountUnit => 'بطاقات';
-
-  @override
-  String get statsFailedToLoad => 'فشل تحميل الإحصاءات';
-
-  @override
-  String get generalStatistics => 'إحصاءات عامة';
-
-  @override
-  String get statTotalPrayers => 'مجموع الصلوات';
-
-  @override
-  String get statCongregationPrayers => 'صلوات الجماعة';
-
-  @override
-  String get statBestStreak => 'أطول سلسلة';
-
-  @override
-  String get statWeeklyXp => 'XP هذا الأسبوع';
-
-  @override
-  String get detailProgress => 'التقدم';
-
-  @override
-  String get detailXpContribution => 'مساهمة XP';
-
-  @override
-  String get detailRarityScore => 'درجة الندرة';
-
-  @override
-  String get detailNextThreshold => 'العتبة التالية';
-
-  @override
-  String get gamificationErrorRestart => 'يرجى إعادة تشغيل التطبيق';
-
-  @override
-  String get gamificationLoading => 'مستواي';
-
-  @override
-  String get gamificationClose => 'إغلاق';
-
-  @override
-  String get milestoneFirstStep => 'الخطوة الأولى';
-
-  @override
-  String get milestoneRegular => 'منتظم';
-
-  @override
-  String get milestoneDetermined => 'مصمم';
-
-  @override
-  String get milestoneDevoted => 'مخلص';
-
-  @override
-  String get milestoneFirstCongregation => 'أول جماعة';
-
-  @override
-  String get milestoneCongregationLover => 'محب الجماعة';
-
-  @override
-  String get milestoneCongregationMaster => 'أستاذ الجماعة';
-
-  @override
-  String get milestoneFirstMosque => 'أول زيارة';
-
-  @override
-  String get milestoneMosqueExplorer => 'مستكشف المساجد';
-
-  @override
-  String get milestoneRamadanWarrior => 'محارب رمضان';
-
-  @override
-  String get milestoneNightOwl => 'بومة الليل';
-
-  @override
-  String get milestoneEarlyRiser => 'النهوض المبكر';
-
-  @override
-  String get milestoneDescFirstPrayer => 'سجلت صلاتك الأولى';
-
-  @override
-  String get milestoneDesc10Prayers => 'سجلت 10 صلوات';
-
-  @override
-  String get milestoneDesc50Prayers => 'سجلت 50 صلاة';
-
-  @override
-  String get milestoneDesc100Prayers => 'سجلت 100 صلاة';
-
-  @override
-  String get milestoneDescFirstCongregation => 'سجلت أول صلاة جماعة';
-
-  @override
-  String get milestoneDesc25Congregation => 'سجلت 25 صلاة جماعة';
-
-  @override
-  String get milestoneDesc100Congregation => 'سجلت 100 صلاة جماعة';
-
-  @override
-  String get milestoneDescFirstMosque => 'سجلت أول زيارة مسجد';
-
-  @override
-  String get questComplete5Prayers => 'أكمل 5 صلوات';
-
-  @override
-  String get quest3Congregation => '3 جماعات';
-
-  @override
-  String get questFridayPrayer => 'صلاة الجمعة';
-
-  @override
-  String get quest20Congregation => 'أسبوع الجماعة';
-
-  @override
-  String get quest7DaysStreak => 'سلسلة 7 أيام';
-
-  @override
-  String get questDescComplete5 => 'سجل 5 صلوات اليوم';
-
-  @override
-  String get questDesc3Congregation => 'سجل 3 صلوات جماعة اليوم';
-
-  @override
-  String get questDescFriday => 'سجل صلاة الجمعة هذا الأسبوع';
-
-  @override
-  String get questDesc20Congregation => 'سجل 20 صلاة جماعة هذا الأسبوع';
-
-  @override
-  String get questDesc7Days => 'سجل الصلوات لمدة 7 أيام متتالية هذا الأسبوع';
-
-  @override
-  String get notificationSelectSound => 'اختر';
-
-  @override
-  String get notificationDefaultSound =>
-      'الصوت المختار سيُستخدم كافتراضي لجميع الإشعارات. يمكنك تعيين أصوات مختلفة لكل صلاة.';
-
-  @override
-  String get notificationSoundPicker => 'اختر صوت الإشعار';
-
-  @override
-  String get notificationSoundNote =>
-      'صوتك المختار سيُستخدم كافتراضي لجميع الإشعارات';
-
-  @override
   String get notificationSoundLabel => 'Notification Sound';
-
-  @override
-  String get notificationPerPrayerTitle => 'Per-prayer Settings';
-
-  @override
-  String get notificationPerPrayerSubtitle =>
-      'You can set separate notification preferences for each prayer';
-
-  @override
-  String get notificationPerPrayerDetail =>
-      'Per-prayer customization for this prayer';
-
-  @override
-  String get notificationPreMinutesLabel => 'Pre-time:';
-
-  @override
-  String get notificationPreTimeGlobal => 'Pre-time (Global)';
-
-  @override
-  String get notificationSoundGlobalPrefix => 'Global';
-
-  @override
-  String get notificationUseGlobalSoundTooltip => 'Use global setting';
-
-  @override
-  String get notificationMuteAllSubtitle =>
-      'Temporarily mute all notifications';
-
-  @override
-  String get notificationInPrayerMode => 'In-Prayer Mode';
-
-  @override
-  String get notificationInPrayerModeSubtitle =>
-      'Snooze notifications during prayer';
-
-  @override
-  String get notificationWomenModeInfo =>
-      'Women-only mode mutes all notifications when active.';
-
-  @override
-  String notificationInPrayerDelay(Object minutes) {
-    return 'In-prayer mode delays nearby notifications by $minutes minutes.';
-  }
 
   @override
   String get notificationPreTime => 'Pre-time Notification';
 
   @override
-  String get notificationSpecialModes => 'Special Modes';
-
-  @override
-  String get prayerLabelSuffix => 'Prayer';
-
-  @override
-  String get notificationGeneralSettings => 'General notification settings';
-
-  @override
   String get notificationOnTime => 'On-time notification';
 
   @override
-  String get notificationOnTimeSubtitle => 'Send notification at prayer time';
-
-  @override
-  String get notificationPreTimeSubtitle =>
-      'Send notification before prayer time';
-
-  @override
-  String get notificationReturnToGlobal => 'Return to global settings';
-
-  @override
-  String get notificationGlobal => 'Global';
-
-  @override
-  String get notificationWomenModeTitle => 'Women-only mode';
-
-  @override
-  String get notificationCustomizedSettings => 'Customized settings';
-
-  @override
-  String get notificationUsingGlobalSettings => 'Using global settings';
-
-  @override
-  String get notificationBadgeCustom => 'CUSTOM';
-
-  @override
-  String get notificationCustomizeButton => 'Customize';
-
-  @override
   String get notificationToggleOff => 'Off';
-
-  @override
-  String get notificationToggleOn => 'On';
 
   @override
   String minutesShort(int minutes) {
@@ -758,312 +89,78 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get soundSystem => 'النظام';
+  String get soundNameSystem => 'System Default';
 
   @override
-  String get soundSoft1 => 'ناعم 1';
+  String get soundNameSoftBell => 'Soft Bell';
 
   @override
-  String get soundSoft2 => 'ناعم 2';
+  String get soundNameSoftBellAlt => 'Soft Bell (Alt)';
 
   @override
-  String get soundCheerful => 'مرح';
+  String get soundNameShortAdhan => 'Short Adhan';
 
   @override
-  String get soundQanun => 'قانون';
+  String get soundNameNatureBell => 'Nature Bell';
 
   @override
-  String get soundSingle => 'مفرد';
-
-  @override
-  String get soundAiry => 'هوائي';
-
-  @override
-  String get soundTwoNote => 'نوتتان';
-
-  @override
-  String get soundDesc_system => 'Device default notification sound';
-
-  @override
-  String get soundNameSystem => 'Sistem Varsayılanı';
-
-  @override
-  String get soundNameSoftBell => 'Yumuşak Zil';
-
-  @override
-  String get soundNameSoftBellAlt => 'Yumuşak Zil (Alternatif)';
-
-  @override
-  String get soundNameShortAdhan => 'Kısa Ezan';
-
-  @override
-  String get soundNameNatureBell => 'Doğa Zili';
-
-  @override
-  String get soundNameGentleChime => 'Nazik Çan';
+  String get soundNameGentleChime => 'Gentle Chime';
 
   @override
   String get soundNameQanun => 'Qanun / Str';
 
   @override
-  String get soundNameSingle8 => 'Tek Nota 8-bit';
+  String get soundNameSingle8 => 'Single 8-bit';
 
   @override
-  String get soundNameTwoNoteA => 'İki Nota A';
+  String get soundNameTwoNoteA => 'Two Note A';
 
   @override
-  String get soundNameTwoNoteB => 'İki Nota B';
+  String get soundNameTwoNoteB => 'Two Note B';
 
   @override
-  String get soundNameSoftMix => 'Yumuşak Karışık';
+  String get soundNameSoftMix => 'Soft Mix';
 
   @override
-  String get soundNameWarm8bitAlt => 'Sıcak 8-bit (Alternatif)';
+  String get soundNameWarm8bitAlt => 'Warm 8-bit (Alt)';
 
   @override
-  String get soundNameClearSound => 'Net Uzun Ses';
+  String get soundNameClearSound => 'Clear Sound';
 
   @override
-  String get soundNameSystemAlarm => 'Sistem Alarmı';
+  String get soundNameSystemAlarm => 'System Alarm';
 
   @override
-  String get soundNameSystemNotification => 'Sistem Bildirimi';
+  String get soundNameSystemNotification => 'System Notification';
 
   @override
-  String get soundNameSystemRingtone => 'Sistem Zil Sesi';
-
-  @override
-  String get soundDesc_softBell => 'A soft and calm bell tone';
-
-  @override
-  String get soundDesc_softBellAlt => 'Soft bell (alternate version)';
-
-  @override
-  String get soundDesc_shortAdhan => 'Short adhan melody';
-
-  @override
-  String get soundDesc_natureBell => 'Bell with natural sound effects';
-
-  @override
-  String get soundDesc_gentleChime => 'A gentle melodic chime';
-
-  @override
-  String get soundDesc_qanun => 'Qanun-style melodic piece';
-
-  @override
-  String get soundDesc_single8 => 'Single note, short 8-bit style sound';
-
-  @override
-  String get soundDesc_twoNoteA => 'Two-note variation A';
-
-  @override
-  String get soundDesc_twoNoteB => 'Two-note variation B';
-
-  @override
-  String get soundDesc_softMix => 'Soft mixed sound effect';
-
-  @override
-  String get soundDesc_warm8bitAlt => 'Warm 8-bit alternative';
-
-  @override
-  String get soundDesc_clearSound => 'A clear and clean notification sound';
-
-  @override
-  String get soundDesc_systemAlarm => 'Device alarm sound';
-
-  @override
-  String get soundDesc_systemNotification => 'Device notification tone';
-
-  @override
-  String get soundDesc_systemRingtone => 'Device ringtone sound';
+  String get soundNameSystemRingtone => 'System Ringtone';
 
   @override
   String notificationTitleOnTime(String prayerName) {
-    return 'Vakit: $prayerName';
+    return 'Prayer: $prayerName';
   }
 
   @override
   String notificationBodyOnTime(String time) {
-    return 'Saat $time';
+    return 'Time $time';
   }
 
   @override
   String notificationTitlePre(String prayerName) {
-    return 'Yaklaşıyor: $prayerName';
+    return 'Upcoming: $prayerName';
   }
 
   @override
   String notificationBodyPre(int minutes) {
-    return '$minutes dk kaldı';
+    return '$minutes min left';
   }
-
-  @override
-  String get mosquePickerTitle => 'اختر المسجد';
-
-  @override
-  String get mosquePickerSelectFromGallery => 'اختر من المعرض';
-
-  @override
-  String get mosquePickerSaveMosque => 'احفظ المسجد';
-
-  @override
-  String get mosquePickerNote => '• المساجد المحفوظة ستظهر في القائمة';
-
-  @override
-  String mosquePickerImageError(String error) {
-    return 'لا يمكن اختيار الصورة: $error';
-  }
-
-  @override
-  String get mosquePickerAddNewLabel => 'مسجد جديد +';
-
-  @override
-  String get mosquePickerNoSaved => 'لا توجد مساجد محفوظة بعد';
-
-  @override
-  String get mosquePickerAddNewTitle => 'إضافة مسجد جديد';
-
-  @override
-  String get mosquePickerOptional => '(اختياري)';
-
-  @override
-  String mosquePickerFirstVisit(Object day, Object month, Object year) {
-    return 'الزيارة الأولى: $day/$month/$year';
-  }
-
-  @override
-  String get mosquePickerInfoLabel => 'معلومة';
-
-  @override
-  String get mosquePickerNameExists => 'مسجد بهذا الاسم موجود بالفعل';
-
-  @override
-  String get mosquePickerNameUnique => '• لا يمكنك إضافة مسجد بنفس الاسم';
-
-  @override
-  String get mosquePickerEnterName => 'Please enter mosque name';
-
-  @override
-  String get mosquePickerNameLabel => 'Mosque Name';
-
-  @override
-  String get mosquePickerHintExample => 'e.g. Central Mosque';
-
-  @override
-  String statisticsError(String error) {
-    return 'خطأ: $error';
-  }
-
-  @override
-  String get statisticsToday => 'اليوم';
-
-  @override
-  String get statisticsWeek => 'هذا الأسبوع';
-
-  @override
-  String get statisticsMonth => 'هذا الشهر';
-
-  @override
-  String get statisticsAll => 'الكل';
-
-  @override
-  String get statisticsTotal => 'المجموع';
-
-  @override
-  String get statisticsCongregation => 'جماعة';
-
-  @override
-  String get statisticsMakeup => 'قضاء';
-
-  @override
-  String get statisticsMissed => 'فائتة';
 
   @override
   String get dialogCancel => 'إلغاء';
 
   @override
   String get dialogSave => 'حفظ';
-
-  @override
-  String get dialogClose => 'إغلاق';
-
-  @override
-  String get dialogSelect => 'اختر';
-
-  @override
-  String get dialogOk => 'موافق';
-
-  @override
-  String get dialogYes => 'نعم';
-
-  @override
-  String get dialogNo => 'لا';
-
-  @override
-  String get dialogBack => 'Geri';
-
-  @override
-  String get loading => 'جاري التحميل...';
-
-  @override
-  String get error => 'خطأ';
-
-  @override
-  String get success => 'نجح';
-
-  @override
-  String get failed => 'فشل';
-
-  @override
-  String get warning => 'تحذير';
-
-  @override
-  String get confirm => 'تأكيد';
-
-  @override
-  String get completed => 'مكتمل';
-
-  @override
-  String get level => 'المستوى';
-
-  @override
-  String get xp => 'XP';
-
-  @override
-  String get points => 'النقاط';
-
-  @override
-  String get streak => 'السلسلة';
-
-  @override
-  String get statAbbrTotal => 'TOT';
-
-  @override
-  String get statAbbrCongregation => 'CON';
-
-  @override
-  String get statAbbrActive => 'ACT';
-
-  @override
-  String get statAbbrBest => 'BST';
-
-  @override
-  String get statAbbrMosques => 'MSQ';
-
-  @override
-  String get statAbbrCards => 'CRD';
-
-  @override
-  String get statAbbrWeekly => 'WKY';
-
-  @override
-  String get defaultUser => 'User';
-
-  @override
-  String get progressLabel => 'PROGRESS';
-
-  @override
-  String get levelAbbr => 'LEVEL';
 
   @override
   String get rarityBronze => 'برونزي';
@@ -1075,175 +172,1007 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rarityGold => 'ذهبي';
 
   @override
-  String get rarityPlatinum => 'بلاتيني';
-
-  @override
   String get rarityDiamond => 'ماسي';
 
   @override
-  String get rarityLegendary => 'أسطوري';
+  String get backupTitle => 'Backup';
 
   @override
-  String get rarityMythic => 'خرافي';
+  String get backupSave => 'Save a backup';
 
   @override
-  String get holidayEidAlFitr => 'عيد الفطر';
+  String get backupSaveHint => 'Your prayer log and settings in one file';
 
   @override
-  String get holidayEidAlAdha => 'عيد الأضحى';
+  String get backupLoad => 'Load a backup';
 
   @override
-  String get holidayMawlid => 'المولد النبوي';
+  String get backupLoadBody =>
+      'The log and settings in the backup replace those in this app. The app restarts.';
 
   @override
-  String get holidayLailatAlMiraj => 'ليلة الإسراء والمعراج';
+  String get backupSaved => 'Backup saved';
 
   @override
-  String get holidayLailatAlBarat => 'ليلة البراءة';
+  String get backupFailed => 'The file could not be read or written';
 
   @override
-  String get holidayLailatAlQadr => 'ليلة القدر';
+  String get backupWrongFile => 'This is not a Prayly backup';
 
   @override
-  String get holidayAshura => 'يوم عاشوراء';
+  String get soundEzanHint =>
+      'The end of the adhan. Plays when one of the five prayers begins. Dawn limit, sunrise and early reminders use the phone’s own sound.';
 
   @override
-  String get holidayArafa => 'يوم عرفة';
+  String get soundEzan => 'Adhan';
 
   @override
-  String get holidayRegaib => 'ليلة الرغائب';
+  String get soundEzanInfo => '30 s';
 
   @override
-  String get shareSuccess => '✅ المشاركة نجحت!';
+  String get soundEzanShort => 'Adhan, plain voice';
 
   @override
-  String shareError(String error) {
-    return '❌ خطأ في المشاركة: $error';
+  String get soundEzanShortInfo => '14 s';
+
+  @override
+  String get soundEzanBeyoglu => 'Beyoğlu, evening';
+
+  @override
+  String get soundEzanBeyogluInfo => 'Recorded in the street, 18 s';
+
+  @override
+  String get soundEzanKalkan => 'Kalkan, evening';
+
+  @override
+  String get soundEzanKalkanInfo => '16 s';
+
+  @override
+  String get soundEzanKalkanYatsi => 'Kalkan, night';
+
+  @override
+  String get soundEzanKalkanYatsiInfo => '37 s';
+
+  @override
+  String get soundEzanAsim => 'Asim Javed';
+
+  @override
+  String get soundEzanAsimInfo => '34 s';
+
+  @override
+  String get soundEzanKalkanSabah => 'Kalkan, dawn';
+
+  @override
+  String get soundEzanKalkanSabahInfo => '36 s';
+
+  @override
+  String get soundEzanGocek => 'Göcek, dawn';
+
+  @override
+  String get soundEzanGocekInfo => '35 s';
+
+  @override
+  String get soundEzanGocek2 => 'Göcek, dawn 2';
+
+  @override
+  String get soundEzanGocek2Info => 'Recorded from a boat, 31 s';
+
+  @override
+  String get soundEzanMardin => 'Mardin';
+
+  @override
+  String get soundEzanMardinInfo => '37 s';
+
+  @override
+  String get soundGroupEzan => 'Call to prayer';
+
+  @override
+  String get soundNey => 'Ney flute';
+
+  @override
+  String get soundKanunMelody => 'Qanun melody';
+
+  @override
+  String get soundUd => 'Oud';
+
+  @override
+  String get soundKalimba => 'Kalimba';
+
+  @override
+  String get soundBowl => 'Singing bowl';
+
+  @override
+  String get soundGlass => 'Glass chime';
+
+  @override
+  String get soundChimes => 'Wind chimes';
+
+  @override
+  String get soundWater => 'Fountain drops';
+
+  @override
+  String get soundBirds => 'Dawn birds';
+
+  @override
+  String get soundDrum => 'Ramadan drum';
+
+  @override
+  String get soundPixelTune => 'Pixel tune';
+
+  @override
+  String get soundLongNey => 'Long ney';
+
+  @override
+  String get soundLongHint => 'About 20 seconds';
+
+  @override
+  String get soundGroupMelodies => 'Melodies';
+
+  @override
+  String get soundGroupBeeps => 'Short beeps';
+
+  @override
+  String get lookTitle => 'Appearance';
+
+  @override
+  String get lookMode => 'Light or dark';
+
+  @override
+  String get lookPalette => 'Colour theme';
+
+  @override
+  String get lookHint =>
+      'The colours also reach the mosque scene and the phone widgets.';
+
+  @override
+  String get paletteKandil => 'Lantern';
+
+  @override
+  String get paletteCini => 'Iznik tile';
+
+  @override
+  String get paletteZumrut => 'Emerald';
+
+  @override
+  String get paletteGul => 'Rose';
+
+  @override
+  String get paletteSafran => 'Saffron';
+
+  @override
+  String get paletteMermer => 'Marble';
+
+  @override
+  String xpProgress(int xp, int total) {
+    return '$xp / $total XP';
   }
 
   @override
-  String shareCompletedSeries(String series) {
-    return '✅ السلسلة المكتملة: $series';
+  String get buildTitle => 'Building your mosque';
+
+  @override
+  String get stageDone => 'Built';
+
+  @override
+  String get streakLabel => 'day streak';
+
+  @override
+  String get streakNone => 'Log all five prayers today to start a streak.';
+
+  @override
+  String questsDone(int done, int total) {
+    return '$done/$total done';
   }
 
   @override
-  String get dbSaveProfile => 'حفظ ملف المستخدم';
-
-  @override
-  String get dbSaveCard => 'حفظ البطاقة';
-
-  @override
-  String get dbSaveAllCards => 'حفظ جميع البطاقات';
-
-  @override
-  String get dbSaveStatistics => 'حفظ الإحصائيات';
-
-  @override
-  String get dbClose => 'إغلاق قاعدة البيانات';
-
-  @override
-  String get debugLoadingComplete => 'التحفيز: التحميل مكتمل';
-
-  @override
-  String debugProfileError(String error) {
-    return 'خطأ في تحميل ملف التحفيز: $error';
+  String badgesEarned(int done, int total) {
+    return '$done/$total earned';
   }
 
   @override
-  String debugRepoError(String error) {
-    return 'مستودع التحفيز: خطأ _getUserProfileFromPrefs: $error';
+  String badgeNext(String tier, int count) {
+    return '$count more for $tier';
   }
 
   @override
-  String debugSaveError(String error) {
-    return 'مستودع التحفيز: خطأ _saveUserProfileToPrefs: $error';
+  String get badgeMaxed => 'Top tier reached';
+
+  @override
+  String get navToday => 'Today';
+
+  @override
+  String get navMosques => 'Mosques';
+
+  @override
+  String get navLevel => 'Level';
+
+  @override
+  String get logAction => 'Log';
+
+  @override
+  String get prayerTarawih => 'Tarawih';
+
+  @override
+  String get prayerEid => 'Eid prayer';
+
+  @override
+  String get holyMevlid => 'Mawlid';
+
+  @override
+  String get holyRegaip => 'Laylat al-Raghaib';
+
+  @override
+  String get holyMirac => 'Laylat al-Miraj';
+
+  @override
+  String get holyBerat => 'Laylat al-Baraah';
+
+  @override
+  String get holyKadir => 'Laylat al-Qadr';
+
+  @override
+  String get currentLocation => 'Your location';
+
+  @override
+  String get locating => 'Finding your location…';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationFailed =>
+      'Could not get your location. Check the permission and GPS, or search for your city.';
+
+  @override
+  String get searchCity => 'Search for a city';
+
+  @override
+  String get searchOffline =>
+      'Searching needs the internet. Check your connection and type again.';
+
+  @override
+  String timeUntil(String prayer) {
+    return 'Until $prayer';
   }
 
   @override
-  String get storageDescription =>
-      'أربع حالات: لم يصل (لا شيء)، قضاء، صلى، جماعة.';
+  String get monthTitle => '30-day timetable';
 
   @override
-  String get storageCreateTable => 'prayer_records';
+  String noticeLocation(String city) {
+    return 'Location unavailable. Showing times for $city.';
+  }
 
   @override
-  String get storageDeleteOld => 'حذف السجلات الأقدم من 30 يوماً';
+  String get openSettings => 'Open settings';
 
   @override
-  String get storageGetRecords => 'الحصول على السجلات لنطاق تاريخ محدد';
+  String get retry => 'Try again';
 
   @override
-  String get storageGetAllRecords => 'الحصول على جميع السجلات';
+  String noticeHolyNight(String night) {
+    return 'Tonight is $night';
+  }
 
   @override
-  String get storageSaveRecord => 'حفظ السجل';
+  String kerahatSunrise(String time) {
+    return 'Disliked time: the sun is rising. You can pray after $time.';
+  }
 
   @override
-  String get storageUpdateRecord => 'تحديث السجل';
+  String kerahatZenith(String time) {
+    return 'Disliked time: Dhuhr starts at $time; hold voluntary prayers until then.';
+  }
 
   @override
-  String get storageDeleteRecord => 'حذف السجل';
+  String kerahatSunset(String time) {
+    return 'Disliked time: the sun sets at $time. If you have not prayed Asr, do it now.';
+  }
 
   @override
-  String get demoCollectionCard => 'عرض بطاقة المجموعة';
+  String noticeYesterday(int count) {
+    return '$count prayers from yesterday are not logged.';
+  }
 
   @override
-  String get demoModernCard => 'عرض البطاقة الحديثة';
+  String get complete => 'Fill in';
 
   @override
-  String get demoFloatingGlass => 'عرض الزجاج العائم';
+  String daysCount(int count) {
+    return '$count days';
+  }
 
   @override
-  String get demoHolographic => 'عرض هولوغرافي';
+  String get settingsTitle => 'Settings';
 
   @override
-  String get demoNeonOutline => 'عرض الخطوط النيون';
+  String get whereQuestion => 'Where did you pray?';
 
   @override
-  String get demoPixelCard => 'عرض بطاقة البكسل';
+  String get howQuestion => 'How did you pray?';
 
   @override
-  String get demoPixelFrame => 'عرض إطار البكسل';
+  String get notAtMosque => 'Not at a mosque';
 
   @override
-  String get demoCardShowcase => 'عرض واجهة البطاقات';
+  String get otherMosque => 'Another mosque';
 
   @override
-  String get raritySiradan => 'Common';
+  String get unnamedMosque => 'Unnamed mosque';
 
   @override
-  String get rarityNadir => 'Rare';
+  String get prayedHint => 'On time, alone';
 
   @override
-  String get rarityPro => 'Pro';
+  String get congregationHint => 'On time, in congregation';
 
   @override
-  String get rarityGizemli => 'Mysterious';
+  String get makeupHint => 'After its time had passed';
 
   @override
-  String get rarityEfsane => 'Legendary';
+  String get deleteRecord => 'Delete record';
 
   @override
-  String get rarityEpik => 'Epic';
+  String get recordUpdated => 'Record updated';
 
   @override
-  String get rarityTunc => 'Bronze';
+  String xpGained(int xp) {
+    return 'May it be accepted. +$xp XP';
+  }
 
   @override
-  String get rarityGumus => 'Silver';
+  String xpAndBadge(int xp, String badge, String tier) {
+    return '+$xp XP · New badge: $badge ($tier)';
+  }
 
   @override
-  String get rarityAltin => 'Gold';
+  String levelN(int level) {
+    return 'Level $level';
+  }
 
   @override
-  String get rarityPlatin => 'Platinum';
+  String mosqueGrew(String part) {
+    return 'Your mosque has a new part: $part.';
+  }
 
   @override
-  String get rarityElmas => 'Diamond';
+  String get levelUpBody =>
+      'May it be accepted. Your mosque grows as you keep going.';
 
   @override
-  String get rarityNur => 'Divine Light';
+  String get continueLabel => 'Continue';
 
   @override
-  String get raritySidre => 'Celestial';
+  String get mosqueSearchOrName => 'Search or type a mosque name';
+
+  @override
+  String useMosqueName(String name) {
+    return 'Save as “$name”';
+  }
+
+  @override
+  String get visitedMosques => 'Mosques you visited';
+
+  @override
+  String get nearbyMosques => 'Nearby mosques';
+
+  @override
+  String get mosquesFailed =>
+      'Could not load mosques. Check your internet connection.';
+
+  @override
+  String get mosquesEmpty => 'No mosque on the map within 25 km.';
+
+  @override
+  String get qadaTitle => 'Make-up prayers';
+
+  @override
+  String get qadaNone => 'No make-up prayers recorded';
+
+  @override
+  String qadaOwed(int count) {
+    return '$count prayers left';
+  }
+
+  @override
+  String get qadaCardHint => 'Enter what you owe, count it down as you pray';
+
+  @override
+  String get qadaLeft => 'Left';
+
+  @override
+  String get qadaMadeUp => 'Made up';
+
+  @override
+  String qadaUnlogged(int count) {
+    return '$count prayers were not logged in the last 30 days. If you missed them, add them below.';
+  }
+
+  @override
+  String get qadaPrayedOne => 'Made one up';
+
+  @override
+  String get qadaCountLabel => 'How many do you owe?';
+
+  @override
+  String get qadaEstimate => 'Calculate from days';
+
+  @override
+  String get qadaEstimateLabel => 'Number of days';
+
+  @override
+  String get qadaEstimateHelp =>
+      'Enter how many days you missed. That many is added to each prayer.';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get excusedDay => 'Excused day';
+
+  @override
+  String get excusedHint => 'Keeps your streak and adds no debt';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get last30Days => 'Last 30 days';
+
+  @override
+  String weakestPrayer(String prayer) {
+    return '$prayer is the one you miss most. A reminder before it may help.';
+  }
+
+  @override
+  String xpToLevel(int xp, int level) {
+    return '$xp XP to level $level';
+  }
+
+  @override
+  String streakHint(int best) {
+    return 'Your best is $best days. Every 7 full days earn a shield, which covers one missed day.';
+  }
+
+  @override
+  String shieldsCount(int count) {
+    return '$count shields';
+  }
+
+  @override
+  String get questsToday => 'Today’s goals';
+
+  @override
+  String get questsWeek => 'This week’s goals';
+
+  @override
+  String get badgesTitle => 'Badges';
+
+  @override
+  String get howXpWorks => 'How XP works';
+
+  @override
+  String plusXp(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String questOnTime(int count) {
+    return 'Pray $count prayers on time';
+  }
+
+  @override
+  String get questMorning => 'Pray Fajr on time';
+
+  @override
+  String questCongregation(int count) {
+    return 'Pray $count in congregation';
+  }
+
+  @override
+  String get questMosque => 'Pray once at a mosque';
+
+  @override
+  String get questWeekFriday => 'Pray Friday in congregation';
+
+  @override
+  String questWeekFull(int count) {
+    return 'Complete all five on $count days';
+  }
+
+  @override
+  String questWeekMorning(int count) {
+    return 'Pray Fajr on time on $count days';
+  }
+
+  @override
+  String get questWeekActive => 'Log at least one prayer every day';
+
+  @override
+  String get stage0 => 'Small prayer room';
+
+  @override
+  String get stage1 => 'Main dome';
+
+  @override
+  String get stage2 => 'First minaret';
+
+  @override
+  String get stage3 => 'Second minaret';
+
+  @override
+  String get stage4 => 'Side wings';
+
+  @override
+  String get stage5 => 'Cypress garden';
+
+  @override
+  String get stage6 => 'Mahya lights';
+
+  @override
+  String get stage7 => 'Four-minaret complex';
+
+  @override
+  String get badgePrayers => 'Steadfast';
+
+  @override
+  String get badgePrayersDesc => 'Total prayers';
+
+  @override
+  String get badgeStreak => 'Unbroken';
+
+  @override
+  String get badgeStreakDesc => 'Full days in a row';
+
+  @override
+  String get badgeFullDays => 'Five a day';
+
+  @override
+  String get badgeFullDaysDesc => 'Days with all five prayers';
+
+  @override
+  String get badgeCongregation => 'Congregation';
+
+  @override
+  String get badgeCongregationDesc => 'Prayers in congregation';
+
+  @override
+  String get badgeMorning => 'Early riser';
+
+  @override
+  String get badgeMorningDesc => 'Fajr prayers on time';
+
+  @override
+  String get badgeMosques => 'Explorer';
+
+  @override
+  String get badgeMosquesDesc => 'Different mosques prayed in';
+
+  @override
+  String get badgeRegular => 'Regular';
+
+  @override
+  String get badgeRegularDesc => 'Prayers at the same mosque';
+
+  @override
+  String get badgeFriday => 'Friday';
+
+  @override
+  String get badgeFridayDesc => 'Friday prayers';
+
+  @override
+  String get badgeQada => 'Debt payer';
+
+  @override
+  String get badgeQadaDesc => 'Prayers made up';
+
+  @override
+  String get badgeTarawih => 'Ramadan nights';
+
+  @override
+  String get badgeTarawihDesc => 'Tarawih prayers';
+
+  @override
+  String get badgeLocked => 'Not yet';
+
+  @override
+  String get xpHome => 'On time, alone';
+
+  @override
+  String get xpMosqueAlone => 'At a mosque, alone';
+
+  @override
+  String get xpCongregation => 'In congregation';
+
+  @override
+  String get xpMosqueCongregation => 'In congregation at a mosque';
+
+  @override
+  String get xpQada => 'Made up';
+
+  @override
+  String get xpNewMosque => 'A new mosque';
+
+  @override
+  String get xpFullDay => 'A day with all five';
+
+  @override
+  String get gameIntent =>
+      'Points only help you see your own rhythm. They are never shared or ranked.';
+
+  @override
+  String qiblaNoSensor(int deg) {
+    return 'No compass on this device. The qibla is $deg° clockwise from north.';
+  }
+
+  @override
+  String get qiblaStarting => 'Starting the compass…';
+
+  @override
+  String get qiblaFacing => 'You are facing the qibla';
+
+  @override
+  String qiblaRight(int deg) {
+    return 'Turn $deg° right';
+  }
+
+  @override
+  String qiblaLeft(int deg) {
+    return 'Turn $deg° left';
+  }
+
+  @override
+  String get qiblaCalibrate =>
+      'The compass is unsteady. Move the phone in a figure of eight, away from metal and magnets.';
+
+  @override
+  String qiblaFacts(String deg, int km) {
+    return 'Qibla $deg° · $km km to the Kaaba';
+  }
+
+  @override
+  String get compassN => 'N';
+
+  @override
+  String get compassE => 'E';
+
+  @override
+  String get compassS => 'S';
+
+  @override
+  String get compassW => 'W';
+
+  @override
+  String mosquesCityCenter(String city) {
+    return 'Distances are from the centre of $city.';
+  }
+
+  @override
+  String showAll(int count) {
+    return 'Show all $count mosques';
+  }
+
+  @override
+  String reachWalk(int min) {
+    return '$min min walk';
+  }
+
+  @override
+  String reachLeaveIn(int min, String prayer) {
+    return 'Leave within $min min for $prayer';
+  }
+
+  @override
+  String reachNow(String prayer) {
+    return 'Leave now for $prayer';
+  }
+
+  @override
+  String reachLate(String prayer, int min) {
+    return 'On foot you arrive $min min after $prayer';
+  }
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get cantOpenMaps => 'Could not open a maps app';
+
+  @override
+  String prayedHere(int count) {
+    return 'You have prayed here $count times.';
+  }
+
+  @override
+  String loggedHere(String prayer) {
+    return 'I prayed $prayer here';
+  }
+
+  @override
+  String get goTogether => 'Go together';
+
+  @override
+  String get spotGate => 'Main gate';
+
+  @override
+  String get spotFountain => 'Ablution fountain';
+
+  @override
+  String get spotCourtyard => 'Courtyard';
+
+  @override
+  String get signalOnMyWay => 'On my way';
+
+  @override
+  String get signalLate => '5 min late';
+
+  @override
+  String get signalHere => 'I’m here';
+
+  @override
+  String get signalCantCome => 'Can’t make it';
+
+  @override
+  String get signalTea => 'Tea afterwards?';
+
+  @override
+  String get errorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get errorPlanGone => 'This meet-up no longer exists.';
+
+  @override
+  String get errorPlanFull => 'This meet-up is full (12 people at most).';
+
+  @override
+  String get errorBadTime =>
+      'That meeting time has passed. Pick a shorter lead time or the next prayer.';
+
+  @override
+  String get errorTooManyPlans => 'You can have at most 5 open meet-ups.';
+
+  @override
+  String get errorSuspended => 'Your account is under review after reports.';
+
+  @override
+  String get errorServer =>
+      'The server could not complete this. Try again shortly.';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String inviteText(
+    String day,
+    String prayer,
+    String mosque,
+    String time,
+    String spot,
+    String link,
+  ) {
+    return 'Shall we go to prayer together? $prayer, $day.\nMosque: $mosque\nMeet at $time, $spot\n$link';
+  }
+
+  @override
+  String get planPublished => 'Meet-up is open. People who join appear below.';
+
+  @override
+  String get planWhichPrayer => 'Which prayer?';
+
+  @override
+  String get planHowEarly => 'How early?';
+
+  @override
+  String get planWhere => 'Where at the mosque?';
+
+  @override
+  String minutesBefore(int min) {
+    return '$min min before';
+  }
+
+  @override
+  String planSummary(String time, String spot) {
+    return '$time, $spot';
+  }
+
+  @override
+  String get inviteFriends => 'Invite friends';
+
+  @override
+  String get openToCommunity => 'Open to others at this mosque';
+
+  @override
+  String get companionTitle => 'Going together';
+
+  @override
+  String get companionNotReady =>
+      'Tap a mosque and choose “Go together” to invite friends. Meeting new people from the same mosque opens once the community server is set up.';
+
+  @override
+  String get companionIntro =>
+      'Open or join a meet-up and walk to prayer with people who go to the same mosque.';
+
+  @override
+  String get companionJoin => 'Join Together';
+
+  @override
+  String get companionEmpty =>
+      'No open meet-ups nearby. Tap a mosque and open the first one.';
+
+  @override
+  String planLine(String day, String prayer, String time, String spot) {
+    return '$day $prayer · $time · $spot';
+  }
+
+  @override
+  String hostName(String name) {
+    return '$name (host)';
+  }
+
+  @override
+  String get planCancel => 'Cancel meet-up';
+
+  @override
+  String get planLeave => 'Leave';
+
+  @override
+  String get planJoin => 'Join';
+
+  @override
+  String get reportTitle => 'Block and report';
+
+  @override
+  String reportBody(String name) {
+    return 'You and $name will no longer see each other, and the account is sent for review.';
+  }
+
+  @override
+  String get reportAction => 'Block';
+
+  @override
+  String get companionRules =>
+      'Others see only your first name, your meet-ups and the preset messages you pick. Nobody sees your location or prayer log; only an approximate position (1 km) is sent to the server to find meet-ups nearby. You always meet at the mosque itself.';
+
+  @override
+  String get companionName => 'Display name';
+
+  @override
+  String get companionNameHelp => 'Leave out your surname';
+
+  @override
+  String get circleMen => 'Men';
+
+  @override
+  String get circleWomen => 'Women';
+
+  @override
+  String get circleHelp =>
+      'Only people in the same group see you. This cannot be changed later.';
+
+  @override
+  String get companionAdult => 'I am over 18';
+
+  @override
+  String get companionAccept => 'Agree and join';
+
+  @override
+  String get companionDelete => 'Delete Together account';
+
+  @override
+  String get companionDeleteBody =>
+      'Your name, meet-ups and sign-ups are removed from the server. This cannot be undone.';
+
+  @override
+  String get settingsTimes => 'Prayer times';
+
+  @override
+  String get settingsLook => 'Appearance';
+
+  @override
+  String get methodTitle => 'Calculation method';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get notifPaused => 'Off';
+
+  @override
+  String get notifSubtitle => 'Reminder time and sound';
+
+  @override
+  String get watchTitle => 'Watch';
+
+  @override
+  String get watchChecking => 'Looking for a watch…';
+
+  @override
+  String get watchReady => 'Prayly is on your watch';
+
+  @override
+  String get watchNoApp => 'Watch connected, Prayly not installed';
+
+  @override
+  String get watchNone => 'No watch connected';
+
+  @override
+  String get watchHint =>
+      'On the watch you can add the Prayly tile and watch-face complication, and open the qibla compass.';
+
+  @override
+  String get watchSync => 'Send times now';
+
+  @override
+  String get watchSynced => 'Times sent to the watch';
+
+  @override
+  String get watchCheckAgain => 'Look again';
+
+  @override
+  String get privacyNote =>
+      'Your prayer log stays on this phone. Mosque and city search send an approximate location to the map service.';
+
+  @override
+  String get photoFailed => 'Could not add the photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get addName => 'Add your name';
+
+  @override
+  String get editName => 'Edit name';
+
+  @override
+  String get nameLabel => 'Your name';
+
+  @override
+  String get notifEnabled => 'Prayer notifications';
+
+  @override
+  String get inPrayerMode => 'In prayer';
+
+  @override
+  String get inPrayerHint =>
+      'Silences the phone and delays upcoming alerts by 5 min. Turn off when done.';
+
+  @override
+  String get notifAllPrayers => 'All prayers';
+
+  @override
+  String get notifPerPrayer => 'Per prayer';
+
+  @override
+  String get notifSameAsAll => 'Same as all prayers';
+
+  @override
+  String get notifReset => 'Remove custom setting';
+
+  @override
+  String get onbWelcomeTitle => 'Know the time, keep the rhythm';
+
+  @override
+  String get onbWelcomeBody =>
+      'Prayer times, tracking, nearby mosques and qibla. Every prayer lights a window in your mosque.';
+
+  @override
+  String get onbPlaceTitle => 'Where are you?';
+
+  @override
+  String get onbPlaceBody =>
+      'Times and qibla are calculated for your location.';
+
+  @override
+  String get onbNameTitle => 'What should we call you?';
+
+  @override
+  String get onbNameBody => 'You can leave this empty. It stays on this phone.';
+
+  @override
+  String get onbStart => 'Start';
 }

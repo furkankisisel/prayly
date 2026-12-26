@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">Qibla</string>
+    <string name="tile_label">Prayer times</string>
+    <string name="tile_description">Next prayer, countdown and qibla</string>
+    <string name="complication_label">Next prayer</string>
+    <string name="open_phone">Open Prayly on your phone to get the times</string>
+    <string name="until">Until %1$s</string>
+    <string name="facing">Facing the qibla</string>
+    <string name="turn_right">%1$d° right</string>
+    <string name="turn_left">%1$d° left</string>
+    <string name="hold_flat">Hold the watch flat</string>
+    <string name="calibrate">Move wrist in a figure 8</string>
+    <string name="no_compass">No compass on this watch. Qibla is %1$d° from north</string>
+    <string name="north">N</string>
+    <string name="hours">h</string>
+    <string name="left">left</string>
+    <string name="minutes">min</string>
+</resources>
